@@ -1,10 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Class XI CS - Python Fundamentals</title>
+    <link rel="stylesheet" href="assets/notes-architect.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap');
 
@@ -34,7 +35,7 @@
         body {
             font-family: 'Quicksand', sans-serif;
             background: var(--cream);
-            background-image: radial-gradient(circle at 1px 1px, rgba(139,127,214,0.04) 1px, transparent 0);
+            background-image: radial-gradient(circle at 1px 1px, rgba(139, 127, 214, 0.04) 1px, transparent 0);
             background-size: 28px 28px;
             scroll-behavior: smooth;
             color: var(--ink);
@@ -51,7 +52,9 @@
             }
         }
 
-        h1, h2, h3 {
+        h1,
+        h2,
+        h3 {
             font-family: 'Quicksand', sans-serif;
             margin: 0;
         }
@@ -127,7 +130,7 @@
             background: #fff;
             border-radius: 16px;
             padding: 14px 16px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03), 0 6px 16px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03), 0 6px 16px rgba(0, 0, 0, 0.04);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             border: 1px solid rgba(0, 0, 0, 0.04);
             break-inside: avoid;
@@ -144,10 +147,21 @@
             gap: 6px;
         }
 
-        .badge-pink { color: var(--blush-dark); }
-        .badge-purple { color: var(--lavender-dark); }
-        .badge-blue { color: var(--babyblue-dark); }
-        .badge-green { color: var(--mint-dark); }
+        .badge-pink {
+            color: var(--blush-dark);
+        }
+
+        .badge-purple {
+            color: var(--lavender-dark);
+        }
+
+        .badge-blue {
+            color: var(--babyblue-dark);
+        }
+
+        .badge-green {
+            color: var(--mint-dark);
+        }
 
         .grid-2 {
             display: grid;
@@ -185,23 +199,33 @@
             font-weight: 700;
         }
 
-        th:first-child { border-radius: 8px 0 0 8px; }
-        th:last-child { border-radius: 0 8px 8px 0; }
+        th:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        th:last-child {
+            border-radius: 0 8px 8px 0;
+        }
 
         td {
             padding: 6px 9px;
             border-bottom: 1px solid #f1f1f1;
         }
 
-        tr:nth-child(even) td { background: #faf8ff; }
+        tr:nth-child(even) td {
+            background: #faf8ff;
+        }
 
-        ul, ol {
+        ul,
+        ol {
             margin: 0;
             padding-left: 16px;
             font-size: 11.5px;
         }
 
-        li { margin-bottom: 4px; }
+        li {
+            margin-bottom: 4px;
+        }
 
         /* ---------- TAG GRID & ITEMS ---------- */
         .tag-grid {
@@ -222,12 +246,12 @@
             background: #f0f8ff;
             border-left-color: var(--babyblue-dark);
         }
-        
+
         .tag-item.green {
             background: #f2fbf6;
             border-left-color: var(--mint-dark);
         }
-        
+
         .tag-item.purple {
             background: #f6f5fc;
             border-left-color: var(--lavender-dark);
@@ -303,7 +327,7 @@
         .code-visual .error {
             color: var(--blush-dark);
         }
-        
+
         .code-prompt {
             color: var(--lavender-dark);
             font-weight: bold;
@@ -390,7 +414,8 @@
                 margin-bottom: 10px;
             }
 
-            .grid-2, .grid-3 {
+            .grid-2,
+            .grid-3 {
                 grid-template-columns: 1fr;
                 gap: 12px;
             }
@@ -427,14 +452,16 @@
             </div>
         </div>
 
-        <p class="note" style="text-align:center;">These notes are prepared directly from the PDF "Python Fundamentals", expanding the concepts for easy understanding and exam writing.</p>
+        <p class="note" style="text-align:center;">These notes are prepared directly from the PDF "Python Fundamentals",
+            expanding the concepts for easy understanding and exam writing.</p>
 
         <!-- SECTION 1 -->
         <div class="section-label"><span class="num">1</span> Python Character Set</div>
-        
+
         <div class="card">
             <div class="card-title badge-purple">🔤 What is a Character Set?</div>
-            <p>A character set is a set of valid characters that a language can recognize. Python has the following character set:</p>
+            <p>A character set is a set of valid characters that a language can recognize. Python has the following
+                character set:</p>
             <ul>
                 <li><b>Letters:</b> A(65) - Z(90) , a(97) - z(122)</li>
                 <li><b>Digits:</b> 0(48) - 9(57)</li>
@@ -445,7 +472,7 @@
 
         <!-- SECTION 2 -->
         <div class="section-label"><span class="num">2</span> Tokens / Lexical Units</div>
-        
+
         <div class="card">
             <div class="card-title badge-blue">🧩 What is a Token?</div>
             <p>The smallest individual unit in a program is known as a <b>Token</b> or a <b>lexical unit</b>.</p>
@@ -465,12 +492,15 @@
                 <p>A keyword is a word having special meaning reserved by the programming language.</p>
                 <p><b>Note:</b> Most of the keywords will be available in small case only.</p>
                 <b>Examples:</b>
-                <div class="code-visual" style="border-left-color: #e0729a;">True, False, for, in, not, if, else, elif, etc.</div>
+                <div class="code-visual" style="border-left-color: #e0729a;">True, False, for, in, not, if, else, elif,
+                    etc.</div>
             </div>
-            
+
             <div class="card">
                 <div class="card-title badge-green">🏷️ 2.2 Identifiers (Names)</div>
-                <p>Identifiers are fundamental building blocks of a program and are used as the general terminology for the names given to different parts of the program such as - variables, objects, classes, functions, lists, dictionaries, strings, tuples, etc.</p>
+                <p>Identifiers are fundamental building blocks of a program and are used as the general terminology for
+                    the names given to different parts of the program such as - variables, objects, classes, functions,
+                    lists, dictionaries, strings, tuples, etc.</p>
             </div>
         </div>
 
@@ -479,22 +509,26 @@
             <ol>
                 <li>The <b>first character</b> must be a letter or an underscore (_).</li>
                 <li>An identifier must <b>not contain any space</b>.</li>
-                <li>Uppercase and lowercase identifiers are considered <b>differently</b> by Python (Python is case-sensitive).</li>
+                <li>Uppercase and lowercase identifiers are considered <b>differently</b> by Python (Python is
+                    case-sensitive).</li>
                 <li>Digits are only allowed in between or at the last of the identifier.</li>
                 <li>No special characters are allowed in an identifier <b>except UNDERSCORE</b>.</li>
                 <li>An identifier must <b>not be a keyword</b> of Python.</li>
             </ol>
-            
+
             <div class="grid-2" style="margin-top: 10px;">
-                <div class="tag-item green"><b>Valid Identifiers:</b><br>Myfile, In, File420, _CS, _12, DOB_08_07_21</div>
-                <div class="tag-item" style="border-left-color: #e0729a;"><b>Invalid Identifiers:</b><br>Data-Rec (-), 29Kohli (Starts with digit), in (keyword), My.life (.), &name (&), Import (If considered keyword)</div>
+                <div class="tag-item green"><b>Valid Identifiers:</b><br>Myfile, In, File420, _CS, _12, DOB_08_07_21
+                </div>
+                <div class="tag-item" style="border-left-color: #e0729a;"><b>Invalid Identifiers:</b><br>Data-Rec (-),
+                    29Kohli (Starts with digit), in (keyword), My.life (.), &name (&), Import (If considered keyword)
+                </div>
             </div>
         </div>
 
         <div class="card">
             <div class="card-title badge-blue">🔢 2.3 Literals / Data / Values / Constants</div>
             <p>Literals are data items that have a fixed value. Python allows several kinds of literals:</p>
-            
+
             <table style="margin-top: 8px;">
                 <tr>
                     <th width="20%">Type</th>
@@ -508,7 +542,8 @@
                         - <b>Octal:</b> Starts with 0o or 0O, range 0 to 7 (e.g., 0o28 is invalid, 0o762 is valid)<br>
                         - <b>Hexadecimal:</b> Starts with 0x or 0X, range 0-9 and A-F (e.g., 0XBA9)<br>
                         <br>
-                        <b>b. Float:</b> Numbers with a decimal point (e.g., 3.14). Supports <b>Fractional Form</b> (2.0, -13.0) and <b>Exponent Form</b> (Mantissa E Exponent, e.g., 123E04).<br>
+                        <b>b. Float:</b> Numbers with a decimal point (e.g., 3.14). Supports <b>Fractional Form</b>
+                        (2.0, -13.0) and <b>Exponent Form</b> (Mantissa E Exponent, e.g., 123E04).<br>
                         <br>
                         <b>c. Complex:</b> Form of a+bi (e.g., 12 + 2j).
                     </td>
@@ -516,8 +551,11 @@
                 <tr>
                     <td><b>String Literals</b></td>
                     <td>A sequence of characters surrounded by quotes (single/double/triple).<br>
-                        - <b>Single-line strings:</b> Terminate in one line (<code>'text'</code> or <code>"text"</code>).<br>
-                        - <b>Multiline strings:</b> Spread across multiple lines. Created using a backslash (<code>\</code>) at the end of normal quotes, or by using triple quotes (<code>'''text'''</code>).
+                        - <b>Single-line strings:</b> Terminate in one line (<code>'text'</code> or
+                        <code>"text"</code>).<br>
+                        - <b>Multiline strings:</b> Spread across multiple lines. Created using a backslash
+                        (<code>\</code>) at the end of normal quotes, or by using triple quotes
+                        (<code>'''text'''</code>).
                     </td>
                 </tr>
                 <tr>
@@ -531,18 +569,23 @@
             </table>
 
             <div class="callout">
-                ⚠️ <b>Nongraphic Characters (Escape Sequences):</b> Characters that cannot be typed directly (like backspace, tab). Represented by a backslash (<code>\</code>) followed by a character.<br>
-                <b>Examples:</b> <code>\n</code> (Newline), <code>\t</code> (Tab), <code>\\</code> (Backslash), <code>\'</code> (Single Quote), <code>\"</code> (Double Quote).
+                ⚠️ <b>Nongraphic Characters (Escape Sequences):</b> Characters that cannot be typed directly (like
+                backspace, tab). Represented by a backslash (<code>\</code>) followed by a character.<br>
+                <b>Examples:</b> <code>\n</code> (Newline), <code>\t</code> (Tab), <code>\\</code> (Backslash),
+                <code>\'</code> (Single Quote), <code>\"</code> (Double Quote).
             </div>
         </div>
 
         <div class="card">
             <div class="card-title badge-green">🧮 2.4 Operators</div>
-            <p>Operators are tokens that trigger some computation/action when applied to variables and other objects (called <b>Operands</b>) in an expression.</p>
-            
+            <p>Operators are tokens that trigger some computation/action when applied to variables and other objects
+                (called <b>Operands</b>) in an expression.</p>
+
             <div class="grid-2">
-                <div class="tag-item blue"><b>1. Unary Operator</b><br>Requires one operand to operate upon.<br>Examples: Unary plus (+), Unary minus (-), Logical negation (not)</div>
-                <div class="tag-item blue"><b>2. Binary Operator</b><br>Requires two operands to operate upon.<br>Categories: Arithmetic, Relational, Logical, Assignment, Membership, Identity</div>
+                <div class="tag-item blue"><b>1. Unary Operator</b><br>Requires one operand to operate
+                    upon.<br>Examples: Unary plus (+), Unary minus (-), Logical negation (not)</div>
+                <div class="tag-item blue"><b>2. Binary Operator</b><br>Requires two operands to operate
+                    upon.<br>Categories: Arithmetic, Relational, Logical, Assignment, Membership, Identity</div>
             </div>
 
             <table style="margin-top: 10px;">
@@ -552,11 +595,15 @@
                 </tr>
                 <tr>
                     <td><b>Arithmetic</b></td>
-                    <td><code>+</code> (addition), <code>-</code> (subtraction), <code>*</code> (multiplication), <code>/</code> (division), <code>%</code> (modulus/remainder), <code>**</code> (exponent), <code>//</code> (floor division)</td>
+                    <td><code>+</code> (addition), <code>-</code> (subtraction), <code>*</code> (multiplication),
+                        <code>/</code> (division), <code>%</code> (modulus/remainder), <code>**</code> (exponent),
+                        <code>//</code> (floor division)
+                    </td>
                 </tr>
                 <tr>
                     <td><b>Relational</b></td>
-                    <td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>==</code> (Equal to), <code>!=</code> (Not equal to)</td>
+                    <td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>==</code>
+                        (Equal to), <code>!=</code> (Not equal to)</td>
                 </tr>
                 <tr>
                     <td><b>Logical</b></td>
@@ -564,7 +611,9 @@
                 </tr>
                 <tr>
                     <td><b>Assignment</b></td>
-                    <td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>%=</code>, <code>**=</code>, <code>//=</code></td>
+                    <td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>,
+                        <code>%=</code>, <code>**=</code>, <code>//=</code>
+                    </td>
                 </tr>
                 <tr>
                     <td><b>Membership</b></td>
@@ -579,44 +628,59 @@
 
         <div class="card">
             <div class="card-title badge-purple">📍 2.5 Punctuators</div>
-            <p>Punctuators are symbols that are used in programming languages to organize sentence structure, and indicate the rhythm and emphasis of expressions, statements, and program structure.</p>
-            <p><b>Examples:</b> <code>' '</code>, <code>" "</code>, <code>#</code>, <code>\</code>, <code>()</code>, <code>[]</code>, <code>{}</code>, <code>@</code>, <code>,</code>, <code>:</code>, <code>.</code></p>
+            <p>Punctuators are symbols that are used in programming languages to organize sentence structure, and
+                indicate the rhythm and emphasis of expressions, statements, and program structure.</p>
+            <p><b>Examples:</b> <code>' '</code>, <code>" "</code>, <code>#</code>, <code>\</code>, <code>()</code>,
+                <code>[]</code>, <code>{}</code>, <code>@</code>, <code>,</code>, <code>:</code>, <code>.</code>
+            </p>
         </div>
 
         <!-- SECTION 3 -->
         <div class="section-label"><span class="num">3</span> Barebones of a Python Program</div>
-        
+
         <div class="card">
             <div class="card-title badge-blue">🦴 Components of a Python Program</div>
             <p>A typical Python program contains various components:</p>
             <ul>
-                <li><b>Expressions:</b> Any legal combination of symbols that represents a value. Python evaluates it and produces a value. (e.g., <code>15</code>, <code>a+5</code>)</li>
-                <li><b>Statements:</b> A programming instruction that does something (action takes place). It executes and may or may not yield a value. (e.g., <code>print("Hello")</code>, <code>a=10</code>)</li>
+                <li><b>Expressions:</b> Any legal combination of symbols that represents a value. Python evaluates it
+                    and produces a value. (e.g., <code>15</code>, <code>a+5</code>)</li>
+                <li><b>Statements:</b> A programming instruction that does something (action takes place). It executes
+                    and may or may not yield a value. (e.g., <code>print("Hello")</code>, <code>a=10</code>)</li>
                 <li><b>Comments:</b> Additional readable information to clarify source code. Ignored by Python.
                     <ul>
-                        <li><b>Single Line:</b> Starts with <code>#</code>. Can be full line or inline (after code).</li>
+                        <li><b>Single Line:</b> Starts with <code>#</code>. Can be full line or inline (after code).
+                        </li>
                         <li><b>Multiline (docstrings):</b> Enclosed in triple quotes <code>''' '''</code>.</li>
                     </ul>
                 </li>
-                <li><b>Functions:</b> A code that has a name and can be reused by specifying its name. Created using the <code>def</code> keyword. Includes a header and a body.</li>
-                <li><b>Blocks & Indentation:</b> A group of statements part of another statement or function is called a block/suite. Python uses <b>indentation</b> to create blocks of code. Statements requiring a block have a colon (<code>:</code>) at their end.</li>
+                <li><b>Functions:</b> A code that has a name and can be reused by specifying its name. Created using the
+                    <code>def</code> keyword. Includes a header and a body.
+                </li>
+                <li><b>Blocks & Indentation:</b> A group of statements part of another statement or function is called a
+                    block/suite. Python uses <b>indentation</b> to create blocks of code. Statements requiring a block
+                    have a colon (<code>:</code>) at their end.</li>
             </ul>
         </div>
 
         <!-- SECTION 4 -->
         <div class="section-label"><span class="num">4</span> Variables and Assignments</div>
-        
+
         <div class="card">
             <div class="card-title badge-green">📦 Variables</div>
-            <p>Named labels, whose values can be used and processed during program run, are called Variables (also Symbolic Variables).</p>
+            <p>Named labels, whose values can be used and processed during program run, are called Variables (also
+                Symbolic Variables).</p>
             <div class="code-visual">
-variablename = value
-a = 10
+                variablename = value
+                a = 10
             </div>
-            
+
             <div class="grid-2" style="margin-top: 10px;">
-                <div class="tag-item purple"><b>Lvalues</b><br>The objects to which you can assign a value or expression. Can come on LHS or RHS of an assignment statement. (e.g., <code>A</code> in <code>A=10</code>)</div>
-                <div class="tag-item blue"><b>Rvalues</b><br>The literals and expressions that are assigned to lvalues. Can only come on the RHS. (e.g., <code>10</code> or <code>10+20</code>)</div>
+                <div class="tag-item purple"><b>Lvalues</b><br>The objects to which you can assign a value or
+                    expression. Can come on LHS or RHS of an assignment statement. (e.g., <code>A</code> in
+                    <code>A=10</code>)
+                </div>
+                <div class="tag-item blue"><b>Rvalues</b><br>The literals and expressions that are assigned to lvalues.
+                    Can only come on the RHS. (e.g., <code>10</code> or <code>10+20</code>)</div>
             </div>
         </div>
 
@@ -624,14 +688,19 @@ a = 10
             <div class="card-title badge-pink">🔄 Multiple Assignments & Dynamic Typing</div>
             <ul>
                 <li><b>Assigning same value to multiple variables:</b> <code>a = b = c = 10</code></li>
-                <li><b>Assigning multiple values to multiple variables:</b> <code>x, y = 10, 20</code> (Also allows easy swapping: <code>x, y = y, x</code>)</li>
+                <li><b>Assigning multiple values to multiple variables:</b> <code>x, y = 10, 20</code> (Also allows easy
+                    swapping: <code>x, y = y, x</code>)</li>
             </ul>
 
             <div class="callout">
-                🌟 <b>Dynamic Typing in Python:</b> A variable pointing to a value of a certain type can be made to point to a value/object of a different type later. (e.g., <code>a = 10</code> then <code>a = "aman"</code> is perfectly valid).<br>
-                <b>Drawback:</b> It can lead to <code>TypeError</code> if you try to perform unsupported operations on the current type (like dividing a string by an integer).
+                🌟 <b>Dynamic Typing in Python:</b> A variable pointing to a value of a certain type can be made to
+                point to a value/object of a different type later. (e.g., <code>a = 10</code> then
+                <code>a = "aman"</code> is perfectly valid).<br>
+                <b>Drawback:</b> It can lead to <code>TypeError</code> if you try to perform unsupported operations on
+                the current type (like dividing a string by an integer).
             </div>
-            <p style="margin-top: 8px;"><b>Note:</b> You can use the <code>type()</code> function to determine the type of an object/variable.</p>
+            <p style="margin-top: 8px;"><b>Note:</b> You can use the <code>type()</code> function to determine the type
+                of an object/variable.</p>
         </div>
 
         <!-- SECTION 5 -->
@@ -648,7 +717,8 @@ a = 10
                 <div class="code-visual">var = input("Prompt")</div>
                 <b>Format 2 (Type Conversion):</b>
                 <div class="code-visual">var = int(input("Prompt"))</div>
-                <p style="font-size: 11px;">You can use <code>int()</code>, <code>float()</code>, or <code>str()</code> to convert the input value into the desired type.</p>
+                <p style="font-size: 11px;">You can use <code>int()</code>, <code>float()</code>, or <code>str()</code>
+                    to convert the input value into the desired type.</p>
             </div>
 
             <div class="card">
@@ -661,8 +731,8 @@ a = 10
                     <li><b>end:</b> What to print at the end. Default is a newline <code>'\n'</code>.</li>
                 </ul>
                 <div class="code-visual" style="border-left-color: #5a6478;">
-print(10, 20, sep='#') 
-<span class="result">10#20</span>
+                    print(10, 20, sep='#')
+                    <span class="result">10#20</span>
                 </div>
             </div>
         </div>
@@ -670,38 +740,88 @@ print(10, 20, sep='#')
     </div>
     <style>
         .scroll-top {
-            position: fixed; bottom: 20px; right: 20px; width: 42px; height: 42px;
-            border-radius: 50%; background: linear-gradient(135deg, #8b7fd6, #4a90d9);
-            color: #fff; border: none; font-size: 18px; cursor: pointer;
-            box-shadow: 0 4px 14px rgba(139,127,214,0.3); opacity: 0;
-            transform: translateY(10px); transition: all 0.3s ease; z-index: 100;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Quicksand', sans-serif; font-weight: 800;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b7fd6, #4a90d9);
+            color: #fff;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(139, 127, 214, 0.3);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 800;
         }
-        .scroll-top.visible { opacity: 1; transform: translateY(0); }
-        .scroll-top:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,127,214,0.4); }
-        
-        .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(139,127,214,0.08), 0 2px 6px rgba(0,0,0,0.03); }
-        .tag-item { transition: transform 0.15s ease; }
-        .tag-item:hover { transform: translateX(3px); }
-        .header-card { position: relative; overflow: hidden; }
+
+        .scroll-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 127, 214, 0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(139, 127, 214, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .tag-item {
+            transition: transform 0.15s ease;
+        }
+
+        .tag-item:hover {
+            transform: translateX(3px);
+        }
+
+        .header-card {
+            position: relative;
+            overflow: hidden;
+        }
+
         .header-card::before {
-            content: ''; position: absolute; top: -30px; right: -30px;
-            width: 100px; height: 100px; background: rgba(255,255,255,0.2);
-            border-radius: 50%; pointer-events: none;
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
         }
+
         .header-card::after {
-            content: ''; position: absolute; bottom: -20px; left: -20px;
-            width: 70px; height: 70px; background: rgba(255,255,255,0.15);
-            border-radius: 50%; pointer-events: none;
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
         }
     </style>
-    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">â†‘</button>
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        aria-label="Scroll to top">↑</button>
     <script>
         const sb = document.getElementById('scrollTop');
         window.addEventListener('scroll', () => sb.classList.toggle('visible', window.scrollY > 300));
     </script>
+    <script src="assets/notes-architect.js"></script>
 </body>
 
 </html>
-
