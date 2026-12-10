@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -590,6 +590,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="assets/mobile-readability.css">
 </head>
 
 <body>
@@ -1354,7 +1355,7 @@
             border-radius: 50%; pointer-events: none;
         }
     </style>
-    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">â†‘</button>
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
     <script>
         const sb = document.getElementById('scrollTop');
         window.addEventListener('scroll', () => sb.classList.toggle('visible', window.scrollY > 300));

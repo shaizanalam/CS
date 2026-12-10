@@ -1,0 +1,422 @@
+/* ==========================================================================
+   Mobile Readability & Touch Enhancement Layer
+   Keeps existing pastel design & desktop/print intact; optimizes <= 768px
+   ========================================================================== */
+
+@media screen and (max-width: 768px) {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    html, body {
+        overflow-x: hidden;
+        max-width: 100%;
+    }
+
+    body {
+        font-size: 16px !important;
+        line-height: 1.68 !important;
+        padding: 12px 12px 76px !important;
+    }
+
+    .wrap {
+        padding: 4px 2px !important;
+        max-width: 100% !important;
+    }
+
+    /* Navigation Pills */
+    .nav-row {
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+    }
+
+    .back-link {
+        font-size: 14px !important;
+        padding: 10px 16px !important;
+        min-height: 44px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        margin: 0 0 8px !important;
+    }
+
+    /* Header Card */
+    .header-card {
+        padding: 22px 16px !important;
+        border-radius: 18px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .header-card h1 {
+        font-size: 23px !important;
+        line-height: 1.28 !important;
+    }
+
+    .header-card p,
+    .header-card .subtitle {
+        font-size: 14.5px !important;
+        line-height: 1.5 !important;
+        margin-top: 6px !important;
+    }
+
+    .header-tags,
+    .header-stats {
+        gap: 8px !important;
+        margin-top: 12px !important;
+    }
+
+    .htag,
+    .header-stats .pill {
+        font-size: 12.5px !important;
+        padding: 5px 12px !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Section Headings */
+    .section-label,
+    .section-title {
+        font-size: 17.5px !important;
+        line-height: 1.35 !important;
+        margin: 22px 2px 12px !important;
+        gap: 10px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .section-label .num {
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 13px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .section-title .chip {
+        font-size: 12.5px !important;
+        padding: 5px 12px !important;
+    }
+
+    .subsection-title {
+        font-size: 15.5px !important;
+        margin: 18px 2px 10px !important;
+    }
+
+    /* Cards & Grids */
+    .card,
+    .chapter-card,
+    .qcard {
+        padding: 16px 15px !important;
+        border-radius: 16px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .card-title {
+        font-size: 17px !important;
+        line-height: 1.38 !important;
+        margin-bottom: 10px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .grid-2,
+    .grid-3,
+    .tag-grid,
+    .def-list,
+    .chapters-grid,
+    .options {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+    /* Body Text, Lists, Callouts, Override Tiny Inline Spans */
+    .card p,
+    .card li,
+    .card ul,
+    .card ol,
+    p.note,
+    .callout,
+    .tag-item,
+    .def-item,
+    .theorem-card,
+    .theorem-card div,
+    .theorem-card p,
+    .flow-sub {
+        font-size: 15.5px !important;
+        line-height: 1.65 !important;
+    }
+
+    .card span[style*="font-size"],
+    .theorem-card span[style*="font-size"],
+    .tag-item span[style*="font-size"] {
+        font-size: 14.5px !important;
+        line-height: 1.55 !important;
+    }
+
+    .card ul,
+    .card ol {
+        padding-left: 20px !important;
+    }
+
+    .card li {
+        margin-bottom: 7px !important;
+    }
+
+    .tag-item,
+    .def-item,
+    .callout {
+        padding: 12px 13px !important;
+    }
+
+    .def-item b {
+        font-size: 15.5px !important;
+        margin-bottom: 3px !important;
+    }
+
+    .flash {
+        font-size: 13.5px !important;
+        padding: 7px 12px !important;
+        margin: 5px 5px 0 0 !important;
+        line-height: 1.4 !important;
+    }
+
+    /* Inline Code & Code Blocks */
+    code {
+        font-size: 0.9em !important;
+        padding: 1px 5px;
+        border-radius: 5px;
+        background: rgba(139, 127, 214, 0.11);
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .code-visual {
+        font-size: 13.5px !important;
+        line-height: 1.6 !important;
+        padding: 12px 14px !important;
+        margin: 8px 0 !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+        overflow-x: auto !important;
+    }
+
+    .code-visual .result,
+    .code-visual .error {
+        font-size: 13.5px !important;
+        line-height: 1.55 !important;
+        color: #68d391;
+    }
+
+    .code-visual .error {
+        color: #feb2b2 !important;
+    }
+
+    /* Tables */
+    table:not(.idx-table):not(.bp-table) {
+        display: block !important;
+        width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        font-size: 14.5px !important;
+    }
+
+    table:not(.idx-table):not(.bp-table) th,
+    table:not(.idx-table):not(.bp-table) td {
+        padding: 9px 11px !important;
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        min-width: 96px;
+    }
+
+    /* Keep Visual Index Table aligned cleanly */
+    .idx-table {
+        font-size: 13px !important;
+    }
+    .idx-table .row-chr td {
+        font-size: 15px !important;
+    }
+    .idx-table th,
+    .idx-table td {
+        padding: 6px 4px !important;
+    }
+
+    /* Flow Diagrams */
+    .flow-container {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
+        padding: 12px !important;
+    }
+
+    .flow-box {
+        font-size: 14.5px !important;
+        padding: 10px 12px !important;
+        text-align: center !important;
+    }
+
+    .flow-arrow {
+        text-align: center !important;
+        transform: rotate(90deg);
+        padding: 2px 0 !important;
+        font-size: 18px !important;
+    }
+
+    /* Hub (index.html) Specific */
+    .chapter-card h3 {
+        font-size: 18.5px !important;
+        min-height: auto !important;
+        margin-bottom: 10px !important;
+    }
+
+    .ch-num {
+        font-size: 12px !important;
+        padding: 5px 12px !important;
+    }
+
+    .marks-pill {
+        font-size: 12.5px !important;
+        padding: 5px 12px !important;
+        margin-bottom: 14px !important;
+    }
+
+    .btn {
+        font-size: 15px !important;
+        min-height: 48px !important;
+        padding: 12px 15px !important;
+    }
+
+    .bp-table {
+        font-size: 13.5px !important;
+    }
+
+    .bp-table thead th {
+        font-size: 12.5px !important;
+        padding: 12px 10px !important;
+    }
+
+    .bp-table thead th .th-sub {
+        font-size: 11px !important;
+    }
+
+    .bp-footer,
+    .site-footer,
+    .footer-note {
+        font-size: 13px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* Question Bank Specific */
+    .scorebar {
+        top: 6px !important;
+        padding: 12px 14px !important;
+        gap: 8px !important;
+        border-radius: 14px !important;
+    }
+
+    .scorebar .label,
+    .scorebar .stat {
+        font-size: 14px !important;
+    }
+
+    .reset-btn {
+        font-size: 13px !important;
+        padding: 7px 14px !important;
+        min-height: 36px !important;
+    }
+
+    .qtext {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+        margin-bottom: 14px !important;
+    }
+
+    .qnum {
+        font-size: 16px !important;
+    }
+
+    .opt-btn,
+    .tf-btn {
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+        padding: 12px 14px !important;
+        min-height: 48px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .tf-btn {
+        justify-content: center !important;
+    }
+
+    .opt-btn {
+        justify-content: flex-start !important;
+    }
+
+    .feedback {
+        font-size: 14.5px !important;
+        line-height: 1.55 !important;
+        padding: 11px 13px !important;
+    }
+
+    details.ref-card summary {
+        font-size: 15.5px !important;
+        padding: 14px 15px !important;
+        line-height: 1.4 !important;
+    }
+
+    .ref-body {
+        padding: 6px 14px 16px !important;
+    }
+
+    .ref-body ol {
+        font-size: 15px !important;
+        line-height: 1.65 !important;
+        padding-left: 20px !important;
+    }
+
+    .ref-body ol li {
+        margin-bottom: 12px !important;
+    }
+
+    details.sol-box summary {
+        font-size: 13.5px !important;
+        padding: 4px 0 !important;
+    }
+
+    .sol-ans {
+        font-size: 14.5px !important;
+        line-height: 1.6 !important;
+    }
+
+    .priority-card,
+    .priority-card b,
+    .priority-card ol,
+    .priority-card li {
+        font-size: 14.5px !important;
+        line-height: 1.6 !important;
+    }
+
+    /* Practical Page Specific */
+    .q-text {
+        font-size: 15.5px !important;
+        line-height: 1.6 !important;
+    }
+
+    .q-num {
+        font-size: 13px !important;
+    }
+
+    .code-area pre,
+    .output-area pre {
+        font-size: 13.5px !important;
+        line-height: 1.6 !important;
+    }
+
+    .label {
+        font-size: 11.5px !important;
+    }
+
+    /* Scroll to top button */
+    .scroll-top {
+        width: 46px !important;
+        height: 46px !important;
+        bottom: 18px !important;
+        right: 16px !important;
+        font-size: 20px !important;
+    }
+}
