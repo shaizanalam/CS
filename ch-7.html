@@ -1,10 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Class XI CS - Flow of Control</title>
+    <link rel="stylesheet" href="assets/notes-architect.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap');
 
@@ -34,7 +35,7 @@
         body {
             font-family: 'Quicksand', sans-serif;
             background: var(--cream);
-            background-image: radial-gradient(circle at 1px 1px, rgba(139,127,214,0.04) 1px, transparent 0);
+            background-image: radial-gradient(circle at 1px 1px, rgba(139, 127, 214, 0.04) 1px, transparent 0);
             background-size: 28px 28px;
             scroll-behavior: smooth;
             color: var(--ink);
@@ -51,7 +52,9 @@
             }
         }
 
-        h1, h2, h3 {
+        h1,
+        h2,
+        h3 {
             font-family: 'Quicksand', sans-serif;
             margin: 0;
         }
@@ -127,7 +130,7 @@
             background: #fff;
             border-radius: 16px;
             padding: 14px 16px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.03), 0 6px 16px rgba(0,0,0,0.04);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03), 0 6px 16px rgba(0, 0, 0, 0.04);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             border: 1px solid rgba(0, 0, 0, 0.04);
             break-inside: avoid;
@@ -144,10 +147,21 @@
             gap: 6px;
         }
 
-        .badge-pink { color: var(--blush-dark); }
-        .badge-purple { color: var(--lavender-dark); }
-        .badge-blue { color: var(--babyblue-dark); }
-        .badge-green { color: var(--mint-dark); }
+        .badge-pink {
+            color: var(--blush-dark);
+        }
+
+        .badge-purple {
+            color: var(--lavender-dark);
+        }
+
+        .badge-blue {
+            color: var(--babyblue-dark);
+        }
+
+        .badge-green {
+            color: var(--mint-dark);
+        }
 
         .grid-2 {
             display: grid;
@@ -185,23 +199,33 @@
             font-weight: 700;
         }
 
-        th:first-child { border-radius: 8px 0 0 8px; }
-        th:last-child { border-radius: 0 8px 8px 0; }
+        th:first-child {
+            border-radius: 8px 0 0 8px;
+        }
+
+        th:last-child {
+            border-radius: 0 8px 8px 0;
+        }
 
         td {
             padding: 6px 9px;
             border-bottom: 1px solid #f1f1f1;
         }
 
-        tr:nth-child(even) td { background: #faf8ff; }
+        tr:nth-child(even) td {
+            background: #faf8ff;
+        }
 
-        ul, ol {
+        ul,
+        ol {
             margin: 0;
             padding-left: 16px;
             font-size: 11.5px;
         }
 
-        li { margin-bottom: 4px; }
+        li {
+            margin-bottom: 4px;
+        }
 
         /* ---------- TAG GRID & ITEMS ---------- */
         .tag-grid {
@@ -222,12 +246,12 @@
             background: #f0f8ff;
             border-left-color: var(--babyblue-dark);
         }
-        
+
         .tag-item.green {
             background: #f2fbf6;
             border-left-color: var(--mint-dark);
         }
-        
+
         .tag-item.purple {
             background: #f6f5fc;
             border-left-color: var(--lavender-dark);
@@ -303,7 +327,7 @@
         .code-visual .error {
             color: var(--blush-dark);
         }
-        
+
         .code-prompt {
             color: var(--lavender-dark);
             font-weight: bold;
@@ -390,7 +414,8 @@
                 margin-bottom: 10px;
             }
 
-            .grid-2, .grid-3 {
+            .grid-2,
+            .grid-3 {
                 grid-template-columns: 1fr;
                 gap: 12px;
             }
@@ -427,42 +452,49 @@
             </div>
         </div>
 
-        <p class="note" style="text-align:center;">These notes are prepared directly from the PDF "Flow of Control", expanding the concepts for easy understanding and exam writing.</p>
+        <p class="note" style="text-align:center;">These notes are prepared directly from the PDF "Flow of Control",
+            expanding the concepts for easy understanding and exam writing.</p>
 
         <!-- SECTION 1 -->
         <div class="section-label"><span class="num">1</span> Types of Statements in Python</div>
-        
+
         <div class="card">
             <div class="card-title badge-purple">📋 What is a Statement?</div>
             <p>Statements are the instructions given to the computer to perform any kind of action.</p>
             <p>There are 3 main types of statements in Python:</p>
-            
+
             <div class="grid-3" style="margin-top: 10px;">
                 <div class="tag-item purple">
                     <b>1. Empty Statement</b><br>
-                    <span style="font-size: 10.5px;">The simplest statement, which does nothing (null operation).<br>Keyword: <code>pass</code></span>
+                    <span style="font-size: 10.5px;">The simplest statement, which does nothing (null
+                        operation).<br>Keyword: <code>pass</code></span>
                 </div>
                 <div class="tag-item blue">
                     <b>2. Simple Statement</b><br>
-                    <span style="font-size: 10.5px;">Any single executable statement (line).<br>e.g., <code>print(name)</code></span>
+                    <span style="font-size: 10.5px;">Any single executable statement (line).<br>e.g.,
+                        <code>print(name)</code></span>
                 </div>
                 <div class="tag-item green">
                     <b>3. Compound Statement</b><br>
-                    <span style="font-size: 10.5px;">A group of statements represented as a unit (has a header ending with <code>:</code> and an indented body).</span>
+                    <span style="font-size: 10.5px;">A group of statements represented as a unit (has a header ending
+                        with <code>:</code> and an indented body).</span>
                 </div>
             </div>
         </div>
 
         <!-- SECTION 2 -->
         <div class="section-label"><span class="num">2</span> Statement Flow Control</div>
-        
+
         <div class="card">
             <div class="card-title badge-blue">🛤️ Execution Order of Program</div>
             <p>There are 3 types of execution orders:</p>
             <ul>
-                <li><b>1. Sequential (Sequence):</b> Normal default flow. Statements are executed sequentially line by line.</li>
-                <li><b>2. Selection (Conditional):</b> Execution depends upon a condition-test. (Decision construct). e.g., <code>if</code>, <code>if-else</code>.</li>
-                <li><b>3. Repetition/Iteration (Looping):</b> A set of instructions performed repeatedly until a certain condition is fulfilled. e.g., <code>for</code>, <code>while</code>.</li>
+                <li><b>1. Sequential (Sequence):</b> Normal default flow. Statements are executed sequentially line by
+                    line.</li>
+                <li><b>2. Selection (Conditional):</b> Execution depends upon a condition-test. (Decision construct).
+                    e.g., <code>if</code>, <code>if-else</code>.</li>
+                <li><b>3. Repetition/Iteration (Looping):</b> A set of instructions performed repeatedly until a certain
+                    condition is fulfilled. e.g., <code>for</code>, <code>while</code>.</li>
             </ul>
         </div>
 
@@ -471,20 +503,21 @@
 
         <div class="card">
             <div class="card-title badge-pink">⚖️ Decision Constructs</div>
-            <p><code>if</code> statements evaluate a condition. If true, a course of action is performed. Otherwise, another course of action may be followed.</p>
-            
+            <p><code>if</code> statements evaluate a condition. If true, a course of action is performed. Otherwise,
+                another course of action may be followed.</p>
+
             <div class="grid-2">
                 <div>
                     <b>Format of if:</b>
                     <div class="code-visual" style="border-left-color: #e0729a;">if condition:
-    &lt;block&gt;</div>
+                        &lt;block&gt;</div>
                 </div>
                 <div>
                     <b>Format of if-else:</b>
                     <div class="code-visual" style="border-left-color: #e0729a;">if condition:
-    &lt;if block&gt;
-else:
-    &lt;else block&gt;</div>
+                        &lt;if block&gt;
+                        else:
+                        &lt;else block&gt;</div>
                 </div>
             </div>
 
@@ -492,24 +525,25 @@ else:
                 <div>
                     <b>Format of if-elif-else:</b>
                     <div class="code-visual" style="border-left-color: #e0729a;">if condition1:
-    &lt;block 1&gt;
-elif condition2:
-    &lt;block 2&gt;
-else:
-    &lt;optional else block&gt;</div>
+                        &lt;block 1&gt;
+                        elif condition2:
+                        &lt;block 2&gt;
+                        else:
+                        &lt;optional else block&gt;</div>
                 </div>
                 <div>
                     <b>Nested if:</b>
                     <div class="code-visual" style="border-left-color: #e0729a;">if condition1:
-    if condition2:
-        &lt;inner block&gt;
-    else:
-        &lt;inner else&gt;</div>
+                        if condition2:
+                        &lt;inner block&gt;
+                        else:
+                        &lt;inner else&gt;</div>
                 </div>
             </div>
 
             <div class="callout">
-                💡 <b>Named Condition:</b> We can store a condition's result into an identifier (variable) to enhance readability.
+                💡 <b>Named Condition:</b> We can store a condition's result into an identifier (variable) to enhance
+                readability.
                 <br>e.g., <code>is_upper = (chr &gt;= 'A' and chr &lt;= 'Z')</code><br>
                 <code>if is_upper: print("Uppercase")</code>
             </div>
@@ -520,18 +554,21 @@ else:
 
         <div class="card">
             <div class="card-title badge-purple">📏 Generating Sequences</div>
-            <p>The <code>range()</code> function generates a list which is a special sequence type (a succession of values bound together by a single name).</p>
-            
+            <p>The <code>range()</code> function generates a list which is a special sequence type (a succession of
+                values bound together by a single name).</p>
+
             <ul>
                 <li><b>Format 1:</b> <code>range(upperlimit)</code> -> Generates from 0 up to upperlimit-1.</li>
-                <li><b>Format 2:</b> <code>range(lowerlimit, upperlimit)</code> -> Generates from lowerlimit up to upperlimit-1.</li>
-                <li><b>Format 3:</b> <code>range(start, end, step)</code> -> Generates from start to end-1, incrementing/decrementing by step.</li>
+                <li><b>Format 2:</b> <code>range(lowerlimit, upperlimit)</code> -> Generates from lowerlimit up to
+                    upperlimit-1.</li>
+                <li><b>Format 3:</b> <code>range(start, end, step)</code> -> Generates from start to end-1,
+                    incrementing/decrementing by step.</li>
             </ul>
 
             <div class="code-visual" style="border-left-color: #8b7fd6;">
-list(range(1, 11, 1))   <span class="result">[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]</span>
-list(range(1, 10, -1))  <span class="result">[1, 0, -1, -2, -3, -4, -5, -6, -7, -8, -9]</span>
-list(range(0, 11, 0))   <span class="error">ValueError: range() arg 3 must not be zero</span>
+                list(range(1, 11, 1)) <span class="result">[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]</span>
+                list(range(1, 10, -1)) <span class="result">[1, 0, -1, -2, -3, -4, -5, -6, -7, -8, -9]</span>
+                list(range(0, 11, 0)) <span class="error">ValueError: range() arg 3 must not be zero</span>
             </div>
         </div>
 
@@ -541,15 +578,17 @@ list(range(0, 11, 0))   <span class="error">ValueError: range() arg 3 must not b
         <div class="card">
             <div class="card-title badge-green">🔁 Types of Loops</div>
             <p>Python provides two kinds of entry-controlled loops:</p>
-            
+
             <div class="grid-2">
                 <div class="tag-item green">
                     <b>1. for loop (Counting loop)</b><br>
-                    Repeats a certain number of times. Designed to process items of any sequence (like list or string) one by one. You do not need to pre-define the loop variable.
+                    Repeats a certain number of times. Designed to process items of any sequence (like list or string)
+                    one by one. You do not need to pre-define the loop variable.
                 </div>
                 <div class="tag-item green">
                     <b>2. while loop (Conditional loop)</b><br>
-                    Repeats until a certain condition is fulfilled (as long as condition is True). The loop variable MUST have some value before entering the loop.
+                    Repeats until a certain condition is fulfilled (as long as condition is True). The loop variable
+                    MUST have some value before entering the loop.
                 </div>
             </div>
         </div>
@@ -558,38 +597,41 @@ list(range(0, 11, 0))   <span class="error">ValueError: range() arg 3 must not b
             <div class="card">
                 <div class="card-title badge-blue">🔄 for Loop</div>
                 <div class="code-visual" style="border-left-color: #4a90d9;">for &lt;var&gt; in &lt;sequence&gt;:
-    &lt;body of loop&gt;</div>
+                    &lt;body of loop&gt;</div>
                 <p style="margin-top: 8px;"><b>Example:</b></p>
                 <div class="code-visual" style="border-left-color: #4a90d9;">for i in range(1,6):
-    print(i)</div>
+                    print(i)</div>
             </div>
-            
+
             <div class="card">
                 <div class="card-title badge-blue">🔄 while Loop</div>
                 <div class="code-visual" style="border-left-color: #4a90d9;">while &lt;condition&gt;:
-    &lt;body of loop&gt;
-    &lt;update expression&gt;</div>
+                    &lt;body of loop&gt;
+                    &lt;update expression&gt;</div>
                 <p style="margin-top: 8px;"><b>Example:</b></p>
                 <div class="code-visual" style="border-left-color: #4a90d9;">i = 1
-while i &lt;= 5:
-    print(i)
-    i += 1</div>
+                    while i &lt;= 5:
+                    print(i)
+                    i += 1</div>
             </div>
         </div>
 
         <div class="card">
             <div class="card-title badge-pink">📦 Loop else Statement & Nested Loops</div>
             <ul>
-                <li><b>Loop else:</b> The <code>else</code> clause of a Python loop executes when the loop terminates <b>normally</b>, but NOT when the loop is terminated because of a <code>break</code> statement.</li>
+                <li><b>Loop else:</b> The <code>else</code> clause of a Python loop executes when the loop terminates
+                    <b>normally</b>, but NOT when the loop is terminated because of a <code>break</code> statement.
+                </li>
                 <li><b>Nested Loop:</b> A loop may contain another loop in its body.
-                    <br>- The outer loop controls rows, and the inner loop controls columns (e.g., printing star patterns).
+                    <br>- The outer loop controls rows, and the inner loop controls columns (e.g., printing star
+                    patterns).
                 </li>
             </ul>
             <div class="code-visual" style="border-left-color: #e0729a;">for i in range(1, 6):
-    if i == 5:
-        break
-else:
-    print("I successfully complete loop cycle")</div>
+                if i == 5:
+                break
+                else:
+                print("I successfully complete loop cycle")</div>
         </div>
 
         <!-- SECTION 6 -->
@@ -597,7 +639,7 @@ else:
 
         <div class="card">
             <div class="card-title badge-purple">🦘 break and continue</div>
-            
+
             <table style="margin-top: 8px;">
                 <tr>
                     <th width="50%">break</th>
@@ -605,7 +647,8 @@ else:
                 </tr>
                 <tr>
                     <td>Skips the rest of the loop and <b>jumps out</b> to the statement following the loop.</td>
-                    <td>Skips the rest of the loop statements and <b>causes the next iteration</b> of the loop to take place.</td>
+                    <td>Skips the rest of the loop statements and <b>causes the next iteration</b> of the loop to take
+                        place.</td>
                 </tr>
                 <tr>
                     <td>Terminates the loop entirely.</td>
@@ -618,45 +661,97 @@ else:
             </table>
 
             <div class="callout">
-                ⚠️ <b>Infinite Loops:</b> A loop that never terminates is called an infinite loop (e.g., <code>while True:</code>). A <code>break</code> statement is typically used to exit an infinite loop when a condition is met.
+                ⚠️ <b>Infinite Loops:</b> A loop that never terminates is called an infinite loop (e.g.,
+                <code>while True:</code>). A <code>break</code> statement is typically used to exit an infinite loop
+                when a condition is met.
             </div>
         </div>
 
     </div>
     <style>
         .scroll-top {
-            position: fixed; bottom: 20px; right: 20px; width: 42px; height: 42px;
-            border-radius: 50%; background: linear-gradient(135deg, #8b7fd6, #4a90d9);
-            color: #fff; border: none; font-size: 18px; cursor: pointer;
-            box-shadow: 0 4px 14px rgba(139,127,214,0.3); opacity: 0;
-            transform: translateY(10px); transition: all 0.3s ease; z-index: 100;
-            display: flex; align-items: center; justify-content: center;
-            font-family: 'Quicksand', sans-serif; font-weight: 800;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b7fd6, #4a90d9);
+            color: #fff;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(139, 127, 214, 0.3);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 800;
         }
-        .scroll-top.visible { opacity: 1; transform: translateY(0); }
-        .scroll-top:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,127,214,0.4); }
-        
-        .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(139,127,214,0.08), 0 2px 6px rgba(0,0,0,0.03); }
-        .tag-item { transition: transform 0.15s ease; }
-        .tag-item:hover { transform: translateX(3px); }
-        .header-card { position: relative; overflow: hidden; }
+
+        .scroll-top.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 127, 214, 0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(139, 127, 214, 0.08), 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .tag-item {
+            transition: transform 0.15s ease;
+        }
+
+        .tag-item:hover {
+            transform: translateX(3px);
+        }
+
+        .header-card {
+            position: relative;
+            overflow: hidden;
+        }
+
         .header-card::before {
-            content: ''; position: absolute; top: -30px; right: -30px;
-            width: 100px; height: 100px; background: rgba(255,255,255,0.2);
-            border-radius: 50%; pointer-events: none;
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
         }
+
         .header-card::after {
-            content: ''; position: absolute; bottom: -20px; left: -20px;
-            width: 70px; height: 70px; background: rgba(255,255,255,0.15);
-            border-radius: 50%; pointer-events: none;
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
         }
     </style>
-    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">â†‘</button>
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        aria-label="Scroll to top">↑</button>
     <script>
         const sb = document.getElementById('scrollTop');
         window.addEventListener('scroll', () => sb.classList.toggle('visible', window.scrollY > 300));
     </script>
+    <script src="assets/notes-architect.js"></script>
 </body>
 
 </html>
-
