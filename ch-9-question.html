@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class XI CS - List Manipulation | Practice Question Bank</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap');
+
+        :root {
+            --lavender: #e6e0fa; --lavender-dark: #8b7fd6;
+            --blush: #fde2e9; --blush-dark: #e0729a;
+            --mint: #dcf5e8; --mint-dark: #3f9d72;
+            --babyblue: #dbeeff; --babyblue-dark: #4a90d9;
+            --cream: #faf9f6; --ink: #2d3748; --ink-soft: #5a6478;
+            --correct: #3f9d72; --correct-bg: #e4f9ee;
+            --wrong: #e0567a; --wrong-bg: #fdeaf0;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Quicksand', sans-serif; background: var(--cream); background-image: radial-gradient(circle at 1px 1px, rgba(139,127,214,0.04) 1px, transparent 0); background-size: 28px 28px; scroll-behavior: smooth; color: var(--ink); margin: 0; padding: 0 0 60px; line-height: 1.5; }
+        .wrap { max-width: 880px; margin: 0 auto; padding: 16px; }
+
+        .header-card { background: linear-gradient(120deg, var(--lavender) 0%, var(--blush) 50%, var(--babyblue) 100%); border-radius: 22px; padding: 26px 24px; text-align: center; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); position: relative; overflow: hidden; }
+        .header-card::before { content: ''; position: absolute; top: -30px; right: -30px; width: 100px; height: 100px; background: rgba(255,255,255,0.2); border-radius: 50%; pointer-events: none; }
+        .header-card::after { content: ''; position: absolute; bottom: -20px; left: -20px; width: 70px; height: 70px; background: rgba(255,255,255,0.15); border-radius: 50%; pointer-events: none; }
+        .header-card h1 { margin: 0; font-size: 24px; font-weight: 800; }
+        .header-card p { margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+
+        .scorebar { position: sticky; top: 10px; z-index: 50; background: #fff; border-radius: 18px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); margin-bottom: 18px; border: 1.5px solid var(--lavender); flex-wrap: wrap; gap: 8px; }
+        .scorebar .label { font-weight: 800; font-size: 13.5px; color: var(--lavender-dark); }
+        .scorebar .stat { font-size: 13px; font-weight: 700; }
+        .scorebar .stat.correct-txt { color: var(--correct); }
+        .scorebar .stat.wrong-txt { color: var(--wrong); }
+        .barouter { flex: 1; min-width: 140px; height: 10px; background: #f1eefc; border-radius: 10px; overflow: hidden; margin: 0 10px; }
+        .barinner { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint-dark), var(--babyblue-dark)); transition: width .4s ease; }
+        .reset-btn { background: var(--blush); color: var(--blush-dark); border: none; padding: 6px 14px; border-radius: 20px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer; }
+        .reset-btn:hover { background: var(--blush-dark); color: #fff; }
+
+        .section-title { font-size: 16px; font-weight: 800; margin: 26px 4px 10px; display: flex; align-items: center; gap: 10px; }
+        .section-title .chip { background: var(--lavender-dark); color: #fff; font-size: 11px; padding: 4px 11px; border-radius: 20px; }
+        .subsection-title { font-size: 13px; font-weight: 700; margin: 16px 2px 8px; color: var(--lavender-dark); }
+
+        .qcard { background: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.05); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .qcard:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(139,127,214,0.08); }
+        .qtext { font-weight: 700; font-size: 13.5px; margin-bottom: 10px; }
+        .qnum { color: var(--babyblue-dark); margin-right: 4px; }
+
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .options.two-col-wide { grid-template-columns: 1fr; }
+        .opt-btn { text-align: left; background: #f9f8ff; border: 1.5px solid #ece8fb; border-radius: 12px; padding: 9px 12px; font-family: 'Quicksand', sans-serif; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; transition: all .15s ease; }
+        .opt-btn:hover:not(.locked) { border-color: var(--lavender-dark); background: #f1eefe; transform: translateY(-1px); }
+        .opt-btn.correct-pick { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .opt-btn.wrong-pick { background: var(--wrong-bg); border-color: var(--wrong); color: #9c2f4d; }
+        .opt-btn.reveal-correct { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .opt-btn.locked { cursor: default; }
+
+        .feedback { margin-top: 9px; font-size: 12px; font-weight: 700; border-radius: 10px; padding: 7px 11px; display: none; }
+        .feedback.show { display: block; }
+        .feedback.ok { background: var(--correct-bg); color: #1f6b46; }
+        .feedback.no { background: var(--wrong-bg); color: #9c2f4d; }
+
+        .tf-options { display: flex; gap: 10px; }
+        .tf-btn { flex: 1; text-align: center; background: #f9f8ff; border: 1.5px solid #ece8fb; border-radius: 20px; padding: 8px 10px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+        .tf-btn:hover:not(.locked) { border-color: var(--lavender-dark); }
+        .tf-btn.correct-pick { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .tf-btn.wrong-pick { background: var(--wrong-bg); border-color: var(--wrong); color: #9c2f4d; }
+        .tf-btn.reveal-correct { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .tf-btn.locked { cursor: default; }
+
+        details.ref-card { background: #fff; border-radius: 16px; padding: 0; margin-bottom: 10px; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.05); overflow: hidden; transition: transform 0.15s ease; }
+        details.ref-card:hover { transform: translateY(-1px); }
+        details.ref-card summary { cursor: pointer; list-style: none; padding: 13px 16px; font-weight: 800; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, #f9f8ff, #fff); }
+        details.ref-card summary::-webkit-details-marker { display: none; }
+        details.ref-card summary .arrow { transition: transform .2s ease; color: var(--lavender-dark); font-size: 14px; }
+        details.ref-card[open] summary .arrow { transform: rotate(90deg); }
+        .ref-body { padding: 4px 18px 16px; }
+        .ref-body ol { margin: 0; padding-left: 20px; font-size: 12.5px; }
+        .ref-body ol li { margin-bottom: 10px; }
+
+        details.sol-box { margin-top: 6px; background: #f5f3ff; border-radius: 10px; border: 1px solid #e6e0fa; padding: 6px 10px; }
+        details.sol-box summary { background: none !important; padding: 2px 0 !important; font-size: 11.5px !important; color: var(--lavender-dark); font-weight: 800; justify-content: flex-start !important; gap: 6px; }
+        .sol-ans { margin-top: 6px; font-size: 12px; color: var(--ink); line-height: 1.5; }
+
+        .priority-card { background: linear-gradient(120deg, #fff7e6, #fff2f8); border: 1.5px dashed #f0c469; border-radius: 16px; padding: 14px 16px; margin: 14px 0 22px; font-size: 12.5px; }
+        .priority-card ol { padding-left: 18px; margin: 6px 0 0; }
+        .priority-card li { margin-bottom: 5px; }
+        .footer-note { text-align: center; font-size: 11px; color: var(--ink-soft); margin-top: 26px; }
+
+        .nav-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .back-link { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink-soft); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 16px; border-radius: 20px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.06); transition: all 0.2s ease; }
+        .back-link:hover { color: var(--lavender-dark); transform: translateX(-2px); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); }
+        .code-visual { font-family: 'Courier New', Courier, monospace; background: #2d3748; color: #e2e8f0; padding: 8px 11px; border-radius: 8px; white-space: pre-wrap; margin: 6px 0; font-size: 12px; }
+
+        .scroll-top { position: fixed; bottom: 20px; right: 20px; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #8b7fd6, #4a90d9); color: #fff; border: none; font-size: 18px; cursor: pointer; box-shadow: 0 4px 14px rgba(139,127,214,0.3); opacity: 0; transform: translateY(10px); transition: all 0.3s ease; z-index: 100; display: flex; align-items: center; justify-content: center; font-family: 'Quicksand', sans-serif; font-weight: 800; }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,127,214,0.4); }
+
+        @media (max-width: 768px) {
+            body { padding: 0 0 70px; }
+            .wrap { padding: 12px 10px; }
+            .header-card { padding: 22px 16px; border-radius: 18px; }
+            .header-card h1 { font-size: 21px; }
+            .options { grid-template-columns: 1fr; gap: 9px; }
+            .opt-btn, .tf-btn { font-size: 14.5px; min-height: 46px; display: flex; align-items: center; justify-content: center; }
+            .opt-btn { justify-content: flex-start; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="nav-row">
+            <a href="index.html" class="back-link">← Back to Revision Hub</a>
+            <a href="ch-9.html" class="back-link">📝 Review Notes</a>
+        </div>
+
+        <div class="header-card">
+            <h1>📋 List Manipulation</h1>
+            <p>Class XI Computer Science (083) • Interactive Exam Practice Question Bank</p>
+        </div>
+
+        <div class="scorebar">
+            <span class="label">🎯 Your Score</span>
+            <div class="barouter"><div class="barinner" id="barinner"></div></div>
+            <span class="stat correct-txt" id="correctStat">✅ 0</span>
+            <span class="stat wrong-txt" id="wrongStat">❌ 0</span>
+            <span class="stat" id="totalStat" style="color:var(--ink-soft);">/ 0 answered</span>
+            <button class="reset-btn" onclick="resetAll()">↺ Reset</button>
+        </div>
+
+        <div class="section-title"><span class="chip">Section A</span> Multiple Choice Questions</div>
+        <div id="mcq-container"></div>
+
+        <div class="section-title"><span class="chip">Section B</span> True / False</div>
+        <p style="font-size:12px;color:var(--ink-soft);margin:-4px 4px 10px;">Tap True or False — wrong statements auto-show the correction.</p>
+        <div id="tf-container"></div>
+
+        <div class="section-title"><span class="chip">Section C</span> Assertion &amp; Reason</div>
+        <p style="font-size:12px;color:var(--ink-soft);margin:-4px 4px 10px;">A: Both true, R explains A &nbsp;|&nbsp; B: Both true, R does not explain A &nbsp;|&nbsp; C: A true, R false &nbsp;|&nbsp; D: A false, R true</p>
+        <div id="ar-container"></div>
+
+        <div class="section-title"><span class="chip">Section D</span> Written Practice (2, 3, 4, and 5 Markers)</div>
+
+        <details class="ref-card">
+            <summary>📌 2 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol>
+                    <li>State two similarities and two differences between Python Strings and Lists.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><b>Similarities:</b> Both support <code>len()</code>, indexing/slicing, membership (<code>in</code>), and <code>+</code>/<code>*</code>.<br><b>Differences:</b> Strings are immutable and use quotes; Lists are mutable and use <code>[ ]</code>.</div></details>
+                    </li>
+                    <li>What is the difference between <code>s = "Jobin"; [s]</code> and <code>list(s)</code>?
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>[s]</code> creates a 1-element list <code>['Jobin']</code>, whereas <code>list(s)</code> iterates over the string and creates <code>['J', 'o', 'b', 'i', 'n']</code>.</div></details>
+                    </li>
+                    <li>Why is <code>eval(input())</code> preferred over <code>list(input())</code> when reading a list like <code>[1, 2, 3]</code>?
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>list(input())</code> breaks the input text into individual characters (including <code>'['</code>, <code>','</code>, etc.), whereas <code>eval(input())</code> evaluates the string as an actual list of integers.</div></details>
+                    </li>
+                    <li>Differentiate between <code>append()</code> and <code>extend()</code> with a short example.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>append([10,20])</code> adds the list as 1 nested element; <code>extend([10,20])</code> unpacks and appends <code>10</code> and <code>20</code> individually.</div></details>
+                    </li>
+                    <li>Predict the output:<br><code>l = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]<br>del l[1:8:2]<br>print(l)</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">Indices 1, 3, 5, 7 (values 2, 4, 6, 8) are deleted → Output: <code>[1, 3, 5, 7, 9, 10]</code>.</div></details>
+                    </li>
+                    <li>What is the difference between <code>L.sort()</code> and <code>sorted(L)</code>?
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>L.sort()</code> modifies <code>L</code> in-place and returns <code>None</code>; <code>sorted(L)</code> leaves <code>L</code> unchanged and returns a new sorted list.</div></details>
+                    </li>
+                    <li>Predict the output:<br><code>l = [11, [22, 11], [11, 44, [33, 11]], 15]<br>print(len(l), l[2][2][0])</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">Output: <code>4 33</code>. Outer list has 4 top-level elements; <code>l[2]</code> is <code>[11,44,[33,11]]</code>, <code>l[2][2]</code> is <code>[33,11]</code>, index 0 is <code>33</code>.</div></details>
+                    </li>
+                    <li>Distinguish between a Regular 2D List and a Ragged List.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">A regular 2D list has inner lists of the same length (e.g., 3×4 matrix); a ragged list has sublists of varying lengths (e.g., <code>[[1,2,3], [4,5]]</code>).</div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="ref-card">
+            <summary>📝 3 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol start="9">
+                    <li>Explain the difference between creating an alias (<code>b = a</code>) and creating a true copy (<code>b = a.copy()</code> or <code>list(a)</code>) using <code>id()</code> and an example.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>b = a</code> copies the reference, so <code>id(a) == id(b)</code>; modifying <code>b[0]</code> changes <code>a[0]</code> too. <code>b = a.copy()</code> allocates a new list object (<code>id(a) != id(b)</code>), so top-level changes remain independent.</div></details>
+                    </li>
+                    <li>Predict the exact output of:<br><code>l = ["These", ['are','a'], ['few','words'], 'that', 'we', 'will', 'use']<br>print(len(l))<br>print("few" in l)<br>print("few" in l[2])<br>print(l[1] + l[2])</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">1) <code>7</code><br>2) <code>False</code> (<code>'few'</code> is inside nested list <code>l[2]</code>)<br>3) <code>True</code><br>4) <code>['are', 'a', 'few', 'words']</code></div></details>
+                    </li>
+                    <li>Trace the output of:<br><code>l1 = [0, 1, [2]]<br>l1[2][0] = 3<br>print(l1)<br>l1[2].append(4)<br>print(l1)<br>l1[2] = 2<br>print(l1)</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>[0, 1, [3]]</code><br><code>[0, 1, [3, 4]]</code><br><code>[0, 1, 2]</code></div></details>
+                    </li>
+                    <li>Compare <code>pop()</code>, <code>remove()</code>, and <code>clear()</code> with syntax and error conditions.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>pop([idx])</code> removes by index &amp; returns item (raises <code>IndexError</code> if out of range); <code>remove(val)</code> deletes first matching value (raises <code>ValueError</code> if absent); <code>clear()</code> removes all items leaving <code>[]</code>.</div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="ref-card">
+            <summary>🏆 4 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol start="13">
+                    <li>Trace the output:<br><code>L = [10,20,30,40,50,60,70,80,90,100,110,120]<br>print(L[1:5:2])<br>print(L[-4::])<br>print(L[3::-1])<br>print(L[:10:-1])</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">1) <code>[20, 40]</code><br>2) <code>[90, 100, 110, 120]</code><br>3) <code>[40, 30, 20, 10]</code><br>4) <code>[120]</code> (starts at -1 / index 11 and stops before 10).</div></details>
+                    </li>
+                    <li>Write a Python program to create a 3×3 2D list at runtime from user input and display it in matrix (row-column) form.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><div class="code-visual">l = []
+for i in range(3):
+    row = []
+    for j in range(3):
+        row.append(int(input("Enter value: ")))
+    l.append(row)
+for i in range(3):
+    for j in range(3):
+        print(l[i][j], end=" ")
+    print()</div></div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="ref-card">
+            <summary>🏅 5 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol start="15">
+                    <li>Write a menu/complete Python program on a 3×3 2D list <code>l</code> to: (a) search for a number and print its row &amp; column position (or "Element Not Found"), and (b) replace all occurrences of a target number with a new number entered by the user.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><div class="code-visual">found = False
+no = int(input("Enter number to search: "))
+for i in range(len(l)):
+    for j in range(len(l[i])):
+        if l[i][j] == no:
+            print("Found at row", i, "col", j)
+            found = True
+if not found:
+    print("Element Not Found")
+
+old = int(input("Enter value to modify: "))
+new = int(input("Enter new value: "))
+mod = False
+for i in range(len(l)):
+    for j in range(len(l[i])):
+        if l[i][j] == old:
+            l[i][j] = new
+            mod = True
+print(l if mod else "Element not found")</div></div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <div class="priority-card">
+            <b style="font-size:13px;">🔥 Top Priority — Do These First</b>
+            <ol>
+                <li><code>append()</code> vs <code>extend()</code> vs <code>insert()</code> (especially nested lists!).</li>
+                <li>Aliasing (<code>b = a</code>) vs True Copy (<code>a.copy()</code> / <code>list(a)</code>).</li>
+                <li><code>sort()</code> (returns <code>None</code>, mutates in place) vs <code>sorted()</code> (returns new list).</li>
+                <li><code>pop()</code> vs <code>remove()</code> vs <code>del</code> error types (<code>IndexError</code> vs <code>ValueError</code>).</li>
+                <li>Nested list indexing (<code>l[2][2][0]</code>) and <code>"few" in l</code> vs <code>"few" in l[2]</code>.</li>
+            </ol>
+        </div>
+
+        <div class="footer-note">Prepared from Classroom PDF: List Manipulation • Keep tracing <code>id()</code> and nested indices! ✨</div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+    <script>
+        const mcqData = [
+            {
+                sec: "A. Creation, Indexing & Operations", items: [
+                    { q: "What does `list('aryan')` return?", o: ["['aryan']", "['a', 'r', 'y', 'a', 'n']", "('a','r','y','a','n')", "Error"], a: 1, exp: "list(string) splits the string into individual character elements." },
+                    { q: "Which input expression converts user entry `[1,2,3]` directly into an integer list?", o: ["list(input())", "str(input())", "eval(input())", "int(input())"], a: 2, exp: "eval(input()) parses '[1,2,3]' as a Python list literal of integers." },
+                    { q: "If `l1 = [5, 89, 85]`, what happens on `l1 + 86`?", o: ["[5, 89, 85, 86]", "[91, 175, 171]", "TypeError", "SyntaxError"], a: 2, exp: "List concatenation (+) requires both operands to be lists, e.g., l1 + [86]." },
+                    { q: "What is the output of `[1, 2, 8, 9] < [1, 2]`?", o: ["True", "False", "TypeError", "None"], a: 1, exp: "When prefixes match, the longer list is considered greater, so [1,2,8,9] < [1,2] is False." },
+                    { q: "If `L = ['one', 'two', 'three']`, what is `L` after `L[0:3] = [6100]`?", o: ["[6100, 'two', 'three']", "[6100]", "[[6100]]", "TypeError"], a: 1, exp: "Slice assignment replaces all 3 elements in L[0:3] with the single element 6100." }
+                ]
+            },
+            {
+                sec: "B. Copying, Functions & Methods", items: [
+                    { q: "If `a = [1, 2, 3]; b = a; b[0] = 100`, what is `print(a)`?", o: ["[1, 2, 3]", "[100, 2, 3]", "[100]", "Error"], a: 1, exp: "b = a creates an alias referencing the same list object, so both see the change." },
+                    { q: "What does `l = [10, 20]; l.append([30, 40])` produce?", o: ["[10, 20, 30, 40]", "[10, 20, [30, 40]]", "TypeError", "[30, 40, 10, 20]"], a: 1, exp: "append() adds its argument as a single element; use extend() to unpack." },
+                    { q: "If `l = [1, 2, 3]`, what is `l` after `l.insert(-10, 20)`?", o: ["IndexError", "[1, 2, 3, 20]", "[20, 1, 2, 3]", "[1, 2, 20, 3]"], a: 2, exp: "An out-of-range negative index in insert() inserts at index 0 (beginning)." },
+                    { q: "What does `l.sort()` return when executed?", o: ["A new sorted list", "The modified list l", "None", "True"], a: 2, exp: "sort() modifies the list in-place and returns None; sorted(l) returns a new list." },
+                    { q: "What error is raised by `[14, 25].remove(140)`?", o: ["IndexError", "KeyError", "ValueError", "TypeError"], a: 2, exp: "remove(x) raises ValueError when x is not in the list; pop(100) raises IndexError." },
+                    { q: "What does `l = [14, 25, 65]; print(l.pop(0))` print?", o: ["14", "[25, 65]", "65", "None"], a: 0, exp: "pop(0) removes and returns the element at index 0, which is 14." }
+                ]
+            },
+            {
+                sec: "C. Nested & 2D Lists", items: [
+                    { q: "For `l = [11, [22, 11], [11, 44, [33, 11]], 15]`, what is `l[2][2][0]`?", o: ["11", "44", "33", "15"], a: 2, exp: "l[2] -> [11,44,[33,11]]; l[2][2] -> [33,11]; index 0 -> 33." },
+                    { q: "In a regular 2D list `L`, what does `len(L[0])` represent?", o: ["Number of rows", "Number of columns", "Total elements", "Last element"], a: 1, exp: "len(L) gives number of rows, and len(L[0]) gives number of columns." },
+                    { q: "What is a 2D list with rows of different lengths (like `[[1,2,3], [4,5]]`) called?", o: ["Nested tuple", "Ragged list", "Linear list", "Matrix error"], a: 1, exp: "An irregular 2D list with differing row lengths is called a ragged list." },
+                    { q: "For `l = ['These', ['are','a'], ['few','words'], 'that']`, what is `'few' in l`?", o: ["True", "False", "TypeError", "['few','words']"], a: 1, exp: "'few' is an element of l[2], not a direct top-level element of l." }
+                ]
+            }
+        ];
+
+        const tfData = [
+            { s: "Python lists are immutable just like strings.", a: false, fix: "Lists are mutable; elements can be changed in place." },
+            { s: "Both `list()` and `[]` can create an empty list.", a: true },
+            { s: "If `b = a` for a list `a`, `id(a)` and `id(b)` are identical.", a: true },
+            { s: "`sorted(L)` sorts the list `L` in-place and returns `None`.", a: false, fix: "`L.sort()` sorts in-place and returns `None`; `sorted(L)` returns a new sorted list." },
+            { s: "`L.extend([10, 20])` adds `[10, 20]` as a single nested sublist.", a: false, fix: "`append()` adds a nested sublist; `extend()` adds `10` and `20` individually." },
+            { s: "`L.pop()` with no argument removes and returns the last element of `L`.", a: true },
+            { s: "`del L[1:8:2]` deletes elements at indices 1, 3, 5, and 7.", a: true },
+            { s: "`L.remove(x)` deletes ALL occurrences of `x` from `L`.", a: false, fix: "`L.remove(x)` removes only the FIRST occurrence of `x`." },
+            { s: "A ragged list is a 2D list whose inner lists have different lengths.", a: true },
+            { s: "In `L = [1, [2, 3]]`, `len(L)` equals 3.", a: false, fix: "`len(L)` counts top-level elements only, so `len(L)` is 2." }
+        ];
+
+        const arData = [
+            { a: "Assigning `b = a` for a list `a` causes changes in `b` to appear in `a`.", r: "List assignment `b = a` copies the memory reference (alias) rather than creating a new independent list.", ans: "A", exp: "Both are true and R explains aliasing." },
+            { a: "`l.append([10, 20])` increases `len(l)` by 2.", r: "The `append()` method adds a single object to the end of a list.", ans: "D", exp: "Assertion is false (`len(l)` increases by 1 because `[10, 20]` is added as one element). Reason is true." },
+            { a: "Running `[1, 2, 3] + 4` raises a `TypeError`.", r: "The `+` concatenation operator on lists requires both operands to be lists.", ans: "A", exp: "Both are true and R explains the error." },
+            { a: "Calling `sorted(l)` modifies the original list `l` permanently.", r: "The `sorted()` built-in function returns a new sorted list without altering the original iterable.", ans: "D", exp: "Assertion is false (only `l.sort()` mutates `l`). Reason is true." },
+            { a: "Calling `l.pop(100)` on a 5-element list raises an `IndexError`.", r: "`pop(index)` raises `IndexError` when the index is out of range or the list is empty.", ans: "A", exp: "Both are true and R explains the exception." },
+            { a: "If `a = [1, 2, 3]` and `b = a.copy()`, changing `b[0] = 50` does not alter `a`.", r: "`copy()` creates a new list object with a different memory address (`id`).", ans: "A", exp: "Both are true and R explains why top-level changes are independent." }
+        ];
+
+        let correctCount = 0, wrongCount = 0;
+        function updateScore() {
+            const total = correctCount + wrongCount;
+            document.getElementById('correctStat').textContent = '✅ ' + correctCount;
+            document.getElementById('wrongStat').textContent = '❌ ' + wrongCount;
+            document.getElementById('totalStat').textContent = '/ ' + total + ' answered';
+            const totalQ = mcqData.reduce((n, s) => n + s.items.length, 0) + tfData.length + arData.length;
+            document.getElementById('barinner').style.width = (totalQ ? (total / totalQ * 100) : 0) + '%';
+        }
+
+        const mcqContainer = document.getElementById('mcq-container');
+        let mcqIndex = 0;
+        mcqData.forEach(section => {
+            const h = document.createElement('div'); h.className = 'subsection-title'; h.textContent = section.sec; mcqContainer.appendChild(h);
+            section.items.forEach(item => {
+                mcqIndex++;
+                const card = document.createElement('div'); card.className = 'qcard';
+                const qt = document.createElement('div'); qt.className = 'qtext'; qt.innerHTML = '<span class="qnum">Q' + mcqIndex + '.</span>' + item.q; card.appendChild(qt);
+                const opts = document.createElement('div'); opts.className = 'options';
+                const fb = document.createElement('div'); fb.className = 'feedback';
+                item.o.forEach((optText, idx) => {
+                    const btn = document.createElement('button'); btn.className = 'opt-btn'; btn.textContent = String.fromCharCode(65 + idx) + '. ' + optText;
+                    btn.onclick = () => {
+                        if (btn.classList.contains('locked')) return;
+                        const allBtns = opts.querySelectorAll('.opt-btn'); allBtns.forEach(b => b.classList.add('locked'));
+                        if (idx === item.a) { btn.classList.add('correct-pick'); fb.className = 'feedback show ok'; fb.textContent = '🎉 Correct! ' + item.exp; correctCount++; }
+                        else { btn.classList.add('wrong-pick'); allBtns[item.a].classList.add('reveal-correct'); fb.className = 'feedback show no'; fb.textContent = '❌ Correct answer: ' + item.o[item.a] + '. ' + item.exp; wrongCount++; }
+                        updateScore();
+                    };
+                    opts.appendChild(btn);
+                });
+                card.appendChild(opts); card.appendChild(fb); mcqContainer.appendChild(card);
+            });
+        });
+
+        const tfContainer = document.getElementById('tf-container');
+        tfData.forEach((item, i) => {
+            const card = document.createElement('div'); card.className = 'qcard';
+            const qt = document.createElement('div'); qt.className = 'qtext'; qt.innerHTML = '<span class="qnum">' + (i + 1) + '.</span>' + item.s; card.appendChild(qt);
+            const opts = document.createElement('div'); opts.className = 'tf-options';
+            const fb = document.createElement('div'); fb.className = 'feedback';
+            [true, false].forEach(boolVal => {
+                const btn = document.createElement('button'); btn.className = 'tf-btn'; btn.textContent = boolVal ? 'True' : 'False';
+                btn.onclick = () => {
+                    if (btn.classList.contains('locked')) return;
+                    const allBtns = opts.querySelectorAll('.tf-btn'); allBtns.forEach(b => b.classList.add('locked'));
+                    if (boolVal === item.a) { btn.classList.add('correct-pick'); fb.className = 'feedback show ok'; fb.textContent = '✅ Correct!' + (item.fix ? ' ' + item.fix : ''); correctCount++; }
+                    else { btn.classList.add('wrong-pick'); allBtns[item.a ? 0 : 1].classList.add('reveal-correct'); fb.className = 'feedback show no'; fb.textContent = item.fix ? '❌ False. ' + item.fix : '❌ Actually True.'; wrongCount++; }
+                    updateScore();
+                };
+                opts.appendChild(btn);
+            });
+            card.appendChild(opts); card.appendChild(fb); tfContainer.appendChild(card);
+        });
+
+        const arContainer = document.getElementById('ar-container');
+        arData.forEach((item, i) => {
+            const card = document.createElement('div'); card.className = 'qcard';
+            const qt = document.createElement('div'); qt.className = 'qtext'; qt.innerHTML = `<span class="qnum">${i + 1}.</span> <b>Assertion (A):</b> ${item.a}<br><br><b>Reason (R):</b> ${item.r}`; card.appendChild(qt);
+            const opts = document.createElement('div'); opts.className = 'options two-col-wide';
+            const fb = document.createElement('div'); fb.className = 'feedback';
+            ["A", "B", "C", "D"].forEach(choice => {
+                const btn = document.createElement('button'); btn.className = 'opt-btn'; btn.textContent = choice;
+                btn.onclick = () => {
+                    if (btn.classList.contains('locked')) return;
+                    const allBtns = opts.querySelectorAll('.opt-btn'); allBtns.forEach(b => b.classList.add('locked'));
+                    if (choice === item.ans) { btn.classList.add('correct-pick'); fb.className = 'feedback show ok'; fb.textContent = '✅ Correct! ' + item.exp; correctCount++; }
+                    else { btn.classList.add('wrong-pick'); allBtns[["A","B","C","D"].indexOf(item.ans)].classList.add('reveal-correct'); fb.className = 'feedback show no'; fb.textContent = `❌ Incorrect. Correct is ${item.ans}. ${item.exp}`; wrongCount++; }
+                    updateScore();
+                };
+                opts.appendChild(btn);
+            });
+            card.appendChild(opts); card.appendChild(fb); arContainer.appendChild(card);
+        });
+
+        window.resetAll = function () {
+            if (!confirm('Reset all your progress?')) return;
+            correctCount = 0; wrongCount = 0; updateScore();
+            document.querySelectorAll('.opt-btn, .tf-btn').forEach(b => b.classList.remove('locked', 'correct-pick', 'wrong-pick', 'reveal-correct'));
+            document.querySelectorAll('.feedback').forEach(f => { f.className = 'feedback'; f.textContent = ''; });
+            document.querySelectorAll('details').forEach(d => d.removeAttribute('open'));
+        };
+
+        const sb = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => sb.classList.toggle('visible', window.scrollY > 300));
+        updateScore();
+    </script>
+</body>
+
+</html>

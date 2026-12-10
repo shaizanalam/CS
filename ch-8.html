@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class XI CS - String Manipulation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap');
+
+        :root {
+            --lavender: #e6e0fa;
+            --lavender-dark: #8b7fd6;
+            --blush: #fde2e9;
+            --blush-dark: #e0729a;
+            --mint: #dcf5e8;
+            --mint-dark: #4a9d78;
+            --babyblue: #dbeeff;
+            --babyblue-dark: #4a90d9;
+            --cream: #faf9f6;
+            --ink: #2d3748;
+            --ink-soft: #5a6478;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 12mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--cream);
+            background-image: radial-gradient(circle at 1px 1px, rgba(139,127,214,0.04) 1px, transparent 0);
+            background-size: 28px 28px;
+            scroll-behavior: smooth;
+            color: var(--ink);
+            line-height: 1.45;
+            margin: 0;
+            padding: 6px;
+            font-size: 12.5px;
+        }
+
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .back-link, .scroll-top {
+                display: none !important;
+            }
+        }
+
+        h1, h2, h3 {
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+        }
+
+        /* ---------- HEADER ---------- */
+        .header-card {
+            background: linear-gradient(120deg, var(--lavender) 0%, var(--blush) 50%, var(--babyblue) 100%);
+            border-radius: 20px;
+            padding: 20px 24px;
+            text-align: center;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            break-inside: avoid;
+            page-break-inside: avoid;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-card::before {
+            content: ''; position: absolute; top: -30px; right: -30px;
+            width: 100px; height: 100px; background: rgba(255,255,255,0.2);
+            border-radius: 50%; pointer-events: none;
+        }
+
+        .header-card::after {
+            content: ''; position: absolute; bottom: -20px; left: -20px;
+            width: 70px; height: 70px; background: rgba(255,255,255,0.15);
+            border-radius: 50%; pointer-events: none;
+        }
+
+        .header-card h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: 0.3px;
+        }
+
+        .header-card p {
+            margin: 6px 0 0;
+            font-size: 12px;
+            color: var(--ink-soft);
+            font-weight: 600;
+        }
+
+        .header-tags {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .htag {
+            background: rgba(255, 255, 255, 0.65);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--ink-soft);
+        }
+
+        /* ---------- SECTION LABEL ---------- */
+        .section-label {
+            font-size: 13px;
+            font-weight: 800;
+            margin: 14px 2px 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            break-after: avoid;
+        }
+
+        .section-label .num {
+            background: var(--lavender-dark);
+            color: #fff;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10.5px;
+        }
+
+        /* ---------- CARDS ---------- */
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 14px 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03), 0 6px 16px rgba(0,0,0,0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            break-inside: avoid;
+            page-break-inside: avoid;
+            margin-bottom: 12px;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(139,127,214,0.08), 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        .card-title {
+            font-size: 13.5px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-pink { color: var(--blush-dark); }
+        .badge-purple { color: var(--lavender-dark); }
+        .badge-blue { color: var(--babyblue-dark); }
+        .badge-green { color: var(--mint-dark); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        p.note {
+            font-size: 11.5px;
+            color: var(--ink-soft);
+            margin: 4px 0 8px;
+        }
+
+        /* ---------- TABLES ---------- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11.5px;
+            margin-top: 6px;
+        }
+
+        th {
+            background: var(--lavender);
+            color: #4b3f91;
+            padding: 7px 9px;
+            text-align: left;
+            font-weight: 700;
+        }
+
+        th:first-child { border-radius: 8px 0 0 8px; }
+        th:last-child { border-radius: 0 8px 8px 0; }
+
+        td {
+            padding: 6px 9px;
+            border-bottom: 1px solid #f1f1f1;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td { background: #faf8ff; }
+
+        ul, ol {
+            margin: 0;
+            padding-left: 16px;
+            font-size: 11.5px;
+        }
+
+        li { margin-bottom: 4px; }
+
+        /* ---------- TAG GRID & ITEMS ---------- */
+        .tag-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 11.5px;
+        }
+
+        .tag-item {
+            background: #fdf4ff;
+            border-radius: 10px;
+            padding: 8px 10px;
+            border-left: 3px solid #d946ef;
+            transition: transform 0.15s ease;
+        }
+
+        .tag-item:hover { transform: translateX(3px); }
+
+        .tag-item.blue {
+            background: #f0f8ff;
+            border-left-color: var(--babyblue-dark);
+        }
+
+        .tag-item.green {
+            background: #f2fbf6;
+            border-left-color: var(--mint-dark);
+        }
+
+        .tag-item.purple {
+            background: #f6f5fc;
+            border-left-color: var(--lavender-dark);
+        }
+
+        .tag-item.pink {
+            background: #fff5f8;
+            border-left-color: var(--blush-dark);
+        }
+
+        .flash {
+            background: var(--mint);
+            border-radius: 10px;
+            padding: 7px 10px;
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #1f5f43;
+            display: inline-block;
+            margin: 3px 4px 0 0;
+        }
+
+        .callout {
+            background: #fff7e6;
+            border: 1.5px dashed #f0c469;
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 11.5px;
+            color: #7a5c14;
+            margin-top: 8px;
+            break-inside: avoid;
+        }
+
+        .def-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 14px;
+        }
+
+        .def-item {
+            font-size: 11px;
+            padding: 7px 9px;
+            background: #f9f8ff;
+            border-radius: 8px;
+        }
+
+        .def-item b {
+            color: var(--lavender-dark);
+            display: block;
+            font-size: 11.5px;
+            margin-bottom: 1px;
+        }
+
+        /* ---------- INDEX VISUAL STRIP ---------- */
+        .idx-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+            margin: 8px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11.5px;
+        }
+        .idx-table th, .idx-table td {
+            border: 1px solid #e6e0fa;
+            padding: 5px 6px;
+            text-align: center;
+            border-radius: 0 !important;
+        }
+        .idx-table .row-pos td { background: #f0f8ff; color: #2c5a8d; font-weight: 700; }
+        .idx-table .row-chr td { background: #fff; font-size: 14px; font-weight: 800; color: var(--ink); }
+        .idx-table .row-neg td { background: #fff5f8; color: #9c2f4d; font-weight: 700; }
+
+        /* ---------- CODE BLOCK VISUAL ---------- */
+        .code-visual {
+            background: #2d3748;
+            color: #e2e8f0;
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin: 6px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 11.5px;
+            line-height: 1.6;
+            border-left: 3px solid var(--mint-dark);
+            text-align: left;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        .code-visual .result {
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 800;
+            color: #68d391;
+            margin-top: 4px;
+            font-size: 11.5px;
+            display: block;
+        }
+
+        .code-visual .error {
+            color: #feb2b2;
+            font-weight: 700;
+            display: block;
+        }
+
+        .code-visual .cmt {
+            color: #a0aec0;
+        }
+
+        /* ---------- THEOREM CARD ---------- */
+        .theorem-card {
+            background: linear-gradient(120deg, #fff7e6, #fff2f8);
+            border: 1.5px dashed #f0c469;
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin: 8px 0 12px;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #fff;
+            color: var(--ink-soft);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            margin: 6px 0 12px 4px;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--lavender-dark);
+            transform: translateX(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .nav-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: var(--ink-soft);
+            margin-top: 16px;
+        }
+
+        .scroll-top {
+            position: fixed; bottom: 20px; right: 20px; width: 42px; height: 42px;
+            border-radius: 50%; background: linear-gradient(135deg, #8b7fd6, #4a90d9);
+            color: #fff; border: none; font-size: 18px; cursor: pointer;
+            box-shadow: 0 4px 14px rgba(139,127,214,0.3); opacity: 0;
+            transform: translateY(10px); transition: all 0.3s ease; z-index: 100;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Quicksand', sans-serif; font-weight: 800;
+        }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,127,214,0.4); }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 15px;
+                line-height: 1.6;
+                padding: 12px 10px 50px;
+            }
+            .wrap { padding: 4px; }
+            .back-link { font-size: 13.5px; padding: 9px 16px; margin: 4px 0 12px 2px; }
+            .header-card { padding: 20px 14px; border-radius: 18px; margin-bottom: 14px; }
+            .header-card h1 { font-size: 21px; line-height: 1.3; }
+            .header-card p { font-size: 13px; }
+            .section-label { font-size: 16px; margin: 18px 4px 10px; }
+            .section-label .num { width: 24px; height: 24px; font-size: 12px; }
+            .card { padding: 16px 14px; border-radius: 16px; margin-bottom: 14px; }
+            .card-title { font-size: 15.5px; line-height: 1.35; margin-bottom: 10px; }
+            .grid-2, .grid-3, .tag-grid, .def-list { grid-template-columns: 1fr; gap: 10px; }
+            table:not(.idx-table) { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 13px; }
+            p, li, .callout, .def-item, .tag-item { font-size: 13.5px; }
+            .code-visual { font-size: 12.5px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="nav-row">
+            <a href="index.html" class="back-link">← Back to Revision Hub</a>
+            <a href="ch-8-question.html" class="back-link">🎯 Practice Questions →</a>
+        </div>
+
+        <div class="header-card">
+            <h1>🧵 String Manipulation</h1>
+            <p>Class XI Computer Science (083) • Chapter 8 Detailed Exam Notes</p>
+            <div class="header-tags">
+                <span class="htag">Indexing &amp; Immutability</span>
+                <span class="htag">Traversal &amp; Operators</span>
+                <span class="htag">String Slicing</span>
+                <span class="htag">20+ Built-in Methods</span>
+            </div>
+        </div>
+
+        <p class="note" style="text-align:center;">Prepared directly from the classroom PDF <b>"String Manipulation"</b> — structured with visual index maps, output traces, and exam traps so you understand the <i>why</i> behind every answer.</p>
+
+        <!-- SECTION 1 -->
+        <div class="section-label"><span class="num">1</span> Introduction, Indexing &amp; Immutability</div>
+
+        <div class="card">
+            <div class="card-title badge-purple">📌 What is a Python String?</div>
+            <p>A <b>string</b> (<code>&lt;class 'str'&gt;</code>) is an ordered sequence of characters enclosed inside single quotes (<code>'Python'</code>), double quotes (<code>"C++"</code>), or triple quotes (<code>'''Java'''</code>).</p>
+            <div class="grid-2" style="margin-top: 8px; margin-bottom: 4px;">
+                <div class="tag-item purple">
+                    <b>Positive (Forward) Index</b><br>
+                    Runs <b>Left → Right</b> starting at <code>0</code> up to <code>len(s) - 1</code>.
+                </div>
+                <div class="tag-item pink">
+                    <b>Negative (Backward) Index</b><br>
+                    Runs <b>Right → Left</b> starting at <code>-1</code> (last char) down to <code>-len(s)</code>.
+                </div>
+            </div>
+
+            <p style="margin: 10px 0 4px;"><b>Visual Index Map for <code>word = "amazing"</code> (Length = 7):</b></p>
+            <table class="idx-table">
+                <tr class="row-pos"><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+                <tr class="row-chr"><td>a</td><td>m</td><td>a</td><td>z</td><td>i</td><td>n</td><td>g</td></tr>
+                <tr class="row-neg"><td>-7</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr>
+            </table>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title badge-blue">🔍 Accessing &amp; IndexError Trap</div>
+                <div class="code-visual">s1 = 'Python'
+print(s1[0], ":", s1[-1])
+print(s1[5], ":", s1[-6])
+<span class="result">P : n
+n : P</span>
+print(s1[6])  <span class="cmt"># length is 6, max +ve index is 5!</span>
+<span class="error">IndexError: string index out of range</span></div>
+                <p class="note"><b>Exam Rule:</b> Valid indices for length <code>N</code> are only <code>0..N-1</code> and <code>-1..-N</code>.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title badge-pink">🔒 Immutable Nature of Strings</div>
+                <p><b>Immutable</b> means once a string object is created, you <b>cannot change</b> individual characters in place.</p>
+                <div class="code-visual">s1 = 'Python'
+s1[0] = 'p'
+<span class="error">TypeError: 'str' object does not support item assignment</span></div>
+                <div class="callout">
+                    💡 <b>To modify a string:</b> You must create a <i>new</i> string (using concatenation, slicing, or methods like <code>replace()</code>) and reassign the variable!
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="section-label"><span class="num">2</span> Traversing a String</div>
+
+        <div class="card">
+            <div class="card-title badge-green">🔁 Visiting One Character at a Time</div>
+            <p><b>Traversing</b> means iterating through every element of a string sequentially using a loop.</p>
+            <div class="grid-3" style="margin-top: 8px; margin-bottom: 0;">
+                <div>
+                    <b>Method 1: for loop (Direct)</b>
+                    <div class="code-visual">s = "MOKSH"
+for a in s:
+    print(a, end=" ")
+<span class="result">M O K S H</span></div>
+                </div>
+                <div>
+                    <b>Method 2: while loop (Index)</b>
+                    <div class="code-visual">s = "HEMAL"
+i = 0
+while i &lt; len(s):
+    print(s[i], end=" ")
+    i = i + 1
+<span class="result">H E M A L</span></div>
+                </div>
+                <div>
+                    <b>Exam Program: Reverse Display</b>
+                    <div class="code-visual">s = input("Enter: ") <span class="cmt"># "book"</span>
+for i in range(len(s)-1, -1, -1):
+    print(s[i])
+<span class="result">k
+o
+o
+b</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="section-label"><span class="num">3</span> String Operators &amp; Lexicographical Comparison</div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title badge-purple">➕ Concatenation (+) &amp; Replication (*)</div>
+                <ul>
+                    <li><b>Concatenation (<code>+</code>):</b> Joins two strings. <b>Both operands MUST be strings!</b></li>
+                    <li><b>Replication (<code>*</code>):</b> Repeats a string <code>n</code> times. One operand must be <code>str</code> and the other must be <code>int</code>.</li>
+                </ul>
+                <div class="code-visual">print("aman" + " sharma")  <span class="result">aman sharma</span>
+print("aman" + "100")      <span class="result">aman100</span>
+print("python" + 10)
+<span class="error">TypeError: must be str, not int</span>
+print("OP" * 2 + "OP")     <span class="result">OPOPOP</span>
+print("book" * "aman")
+<span class="error">TypeError: can't multiply sequence by non-int of type 'str'</span></div>
+                <p class="note"><b>Smart Print Trick:</b> <code>print('=' * 30)</code> prints a 30-char divider line; <code>print('\n' * 10)</code> prints 10 blank lines.</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title badge-blue">🔎 Membership (in / not in)</div>
+                <p>Tests whether a character or substring exists inside another string. Returns <code>True</code> or <code>False</code> (<b>case-sensitive!</b>).</p>
+                <div class="code-visual">'amansharma' in 'aman sharma'     <span class="result">False (space matters!)</span>
+'amansharma' not in 'aman sharma' <span class="result">True</span>
+"jap" in "japan"                  <span class="result">True</span>
+"Jap" in "japan"                  <span class="result">False (case-sensitive)</span>
+"123" not in "12345"              <span class="result">False</span></div>
+                <div class="callout">
+                    ⚠️ <b>Quick Logic:</b> To check if an integer <code>n</code> contains digit <code>0</code>, convert it: <code>'0' in str(n)</code>!
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title badge-pink">⚖️ Comparison Operators &amp; ASCII Values (ord / chr)</div>
+            <p>Strings are compared <b>lexicographically</b> (character-by-character from left to right using their Unicode/ASCII codes).</p>
+            <div class="grid-2" style="margin-top: 8px; margin-bottom: 0;">
+                <div>
+                    <table>
+                        <tr><th>Character Range</th><th>ASCII Codes</th></tr>
+                        <tr><td><code>'0'</code> to <code>'9'</code></td><td><b>48</b> to <b>57</b></td></tr>
+                        <tr><td><code>'A'</code> to <code>'Z'</code></td><td><b>65</b> to <b>90</b></td></tr>
+                        <tr><td><code>'a'</code> to <code>'z'</code></td><td><b>97</b> to <b>122</b></td></tr>
+                    </table>
+                    <div class="callout">
+                        🔥 <b>Exam Rule:</b> Uppercase letters have <b>smaller</b> ASCII values than lowercase letters (<code>'A' (65) &lt; 'a' (97)</code>)! So <code>"ABC" &lt; "abc"</code> is <code>True</code>!
+                    </div>
+                </div>
+                <div class="code-visual">print("a" == "a")     <span class="result">True</span>
+print("ABC" == "abc") <span class="result">False</span>
+print("A" &lt; "a")      <span class="result">True  (65 &lt; 97)</span>
+
+<span class="cmt"># Built-in conversion functions:</span>
+print(ord('A'))       <span class="result">65  (char → ASCII)</span>
+print(chr(97))        <span class="result">a   (ASCII → char)</span></div>
+            </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="section-label"><span class="num">4</span> String Slicing (Most Asked in Output Questions!)</div>
+
+        <div class="card">
+            <div class="card-title badge-purple">✂️ How Slicing Works: <code>s[start : stop : step]</code></div>
+            <ul>
+                <li>Extracts a contiguous (or stepped) substring from <code>start</code> up to <b><code>stop - 1</code></b> (<b><code>stop</code> is always EXCLUDED</b>).</li>
+                <li><b>Default Values (when <code>step</code> is positive):</b> <code>start = 0</code>, <code>stop = len(s)</code>, <code>step = +1</code>.</li>
+                <li><b>No IndexError:</b> Out-of-bound indices in slicing (like <code>word[0:100]</code>) gracefully stop at the end!</li>
+                <li><b>Negative Step Rule:</b> If <code>step &lt; 0</code>, slicing moves <b>Right → Left</b>! Default <code>start</code> becomes <code>-1</code> and <code>stop</code> goes past the start.</li>
+            </ul>
+
+            <div class="grid-2" style="margin-top: 8px; margin-bottom: 0;">
+                <div>
+                    <b>Examples on <code>word = "amazing"</code>:</b>
+                    <div class="code-visual">word[0:3]     <span class="result">'ama'     (indices 0, 1, 2)</span>
+word[2:5]     <span class="result">'azi'     (indices 2, 3, 4)</span>
+word[0:100]   <span class="result">'amazing' (no error!)</span>
+word[3:]      <span class="result">'zing'    (3 to end)</span>
+word[:5]      <span class="result">'amazi'   (0 to 4)</span>
+word[:3] + word[3:] <span class="result">'amazing'</span></div>
+                </div>
+                <div>
+                    <b>Negative &amp; Reverse Slicing Traps:</b>
+                    <div class="code-visual">word[::-1]      <span class="result">'gnizama' (full reverse!)</span>
+word[::-2]      <span class="result">'giaa'    (-1,-3,-5,-7)</span>
+word[-1:-4:-1]  <span class="result">'gni'     (-1, -2, -3)</span>
+word[-7:-3:2]   <span class="result">'aa'      (0, 2)</span>
+s = "python"
+s[-1:3:-1]      <span class="result">'no'      (index 5, 4)</span>
+s = "i hate offline exam"
+s[-1:7:-1]      <span class="result">'maxe enilff'</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="section-label"><span class="num">5</span> Built-in String Functions &amp; All 20 Methods</div>
+
+        <div class="card">
+            <div class="card-title badge-blue">🧰 Function vs. Method</div>
+            <p><b>Built-in Functions</b> are called independently (e.g., <code>len("Book") → 4</code>, <code>str()</code>, <code>input()</code>, <code>ord()</code>, <code>chr()</code>), whereas <b>String Methods</b> are called on a string object using dot notation: <code>&lt;string&gt;.method()</code>. Because strings are immutable, methods <b>always return a new string</b> without altering the original unless reassigned.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-title badge-purple">🔤 Case Conversion &amp; Search Methods</div>
+            <table>
+                <tr>
+                    <th width="24%">Method &amp; Syntax</th>
+                    <th width="42%">What It Does (Exam Key Point)</th>
+                    <th width="34%">PDF Example &amp; Output</th>
+                </tr>
+                <tr>
+                    <td><code>capitalize()</code></td>
+                    <td>Makes <b>only the very first</b> char uppercase and <b>all others lowercase</b>.</td>
+                    <td><code>"amAn ShaRma".capitalize()</code><br>→ <code>'Aman sharma'</code></td>
+                </tr>
+                <tr>
+                    <td><code>title()</code></td>
+                    <td>Makes first letter of <b>every word</b> uppercase and rest lowercase.</td>
+                    <td><code>"amit iS a gOOd boY".title()</code><br>→ <code>'Amit Is A Good Boy'</code></td>
+                </tr>
+                <tr>
+                    <td><code>lower()</code> / <code>upper()</code></td>
+                    <td>Converts all characters to lowercase / uppercase.</td>
+                    <td><code>"aman".upper()</code> → <code>'AMAN'</code></td>
+                </tr>
+                <tr>
+                    <td><code>count(sub, [start, end])</code></td>
+                    <td>Counts non-overlapping occurrences of <code>sub</code> in slice <code>[start:end]</code>.</td>
+                    <td><code>"abgfhhfgh".count('h',-5,-1)</code><br>→ <code>2</code></td>
+                </tr>
+                <tr>
+                    <td><code>find(sub, [start, end])</code></td>
+                    <td>Returns lowest index where <code>sub</code> is found; returns <b><code>-1</code></b> if NOT found.</td>
+                    <td><code>"it goes as".find("As")</code><br>→ <code>-1</code></td>
+                </tr>
+                <tr>
+                    <td><code>index(sub, [start, end])</code></td>
+                    <td>Works like <code>find()</code>, but raises <b><code>ValueError</code></b> if NOT found!</td>
+                    <td><code>"abracadabra".index('ab', 6)</code> → <code>7</code><br><code>"abracadabra".index('ab',4,8)</code> → <b>ValueError</b></td>
+                </tr>
+                <tr>
+                    <td><code>startswith(sub)</code><br><code>endswith(sub)</code></td>
+                    <td>Returns <code>True</code> if string starts / ends with <code>sub</code>, else <code>False</code>.</td>
+                    <td><code>" aman".startswith('am')</code> → <code>False</code><br><code>"aman".endswith('an')</code> → <code>True</code></td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title badge-green">✅ Boolean Check Methods (is*)</div>
+                <p class="note">All return <code>True</code> or <code>False</code> (require at least 1 character!).</p>
+                <table>
+                    <tr><th>Method</th><th>True Condition &amp; Example</th></tr>
+                    <tr><td><code>isalnum()</code></td><td>Only letters + digits (no spaces!).<br><code>"abc123".isalnum()</code> → <code>True</code>, <code>" ".isalnum()</code> → <code>False</code></td></tr>
+                    <tr><td><code>isalpha()</code></td><td>Only alphabetic letters.<br><code>"sdsdad".isalpha()</code> → <code>True</code></td></tr>
+                    <tr><td><code>isdigit()</code></td><td>Only digits <code>0–9</code>.<br><code>"42325".isdigit()</code> → <code>True</code></td></tr>
+                    <tr><td><code>islower()</code></td><td>All <i>cased</i> chars are lowercase (ignores digits/spaces).<br><code>"ama 1".islower()</code> → <b>True</b>!</td></tr>
+                    <tr><td><code>isupper()</code></td><td>All <i>cased</i> chars are uppercase.<br><code>"AMAN420".isupper()</code> → <b>True</b>!</td></tr>
+                    <tr><td><code>isspace()</code></td><td>Only whitespace chars (empty <code>""</code> is <code>False</code>).<br><code>"  ".isspace()</code> → <code>True</code></td></tr>
+                    <tr><td><code>istitle()</code></td><td>Each word starts uppercase, rest lowercase.<br><code>"Neha is a good girl".istitle()</code> → <code>False</code></td></tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-title badge-pink">✂️ Strip, Replace, Join, Split, Partition</div>
+                <table>
+                    <tr><th>Method</th><th>Behavior &amp; Critical Trap</th></tr>
+                    <tr><td><code>lstrip([chars])</code><br><code>rstrip([chars])</code><br><code>strip([chars])</code></td>
+                    <td>Removes leading / trailing / both-end whitespace (or any char in <code>chars</code>) <b>until a non-matching char is hit</b>!<br><code>"aaabcccaaaaddddaaaa".strip('a')</code> → <code>'bcccaaaadddd'</code></td></tr>
+                    <tr><td><code>replace(old, new, [cnt])</code></td><td>Replaces occurrences of <code>old</code> with <code>new</code> (max <code>cnt</code> times).<br><code>"i am camera".replace('am','AM',3)</code> → <code>'i AM cAMera'</code></td></tr>
+                    <tr><td><code>join(iterable)</code></td><td>Joins elements of string iterable with separator.<br><code>"*".join("aman")</code> → <code>'a*m*a*n'</code><br><b>Trap:</b> <code>"#".join(("a", 123))</code> → <b>TypeError</b> (all items must be <code>str</code>!).</td></tr>
+                    <tr><td><code>split([sep])</code></td><td>Splits string and returns a <b>list</b>.<br><code>"I  Love".split(' ')</code> → <code>['I', '', 'Love']</code></td></tr>
+                    <tr><td><code>partition(sep)</code></td><td>Splits at <b>first</b> occurrence of <code>sep</code>; always returns a <b>3-tuple</b>: <code>(before, sep, after)</code>.</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title badge-blue">⚡ split() vs. partition() &amp; Exam Program</div>
+            <div class="grid-2" style="margin-bottom: 0;">
+                <div class="code-visual">txt = "I enjoy working in Python"
+print(txt.partition("working"))
+<span class="result">('I enjoy ', 'working', ' in Python')</span>
+
+x = txt.partition(" ")
+print(x[2].split())
+<span class="result">['enjoy', 'working', 'in', 'Python']</span></div>
+
+                <div class="code-visual"><span class="cmt"># WAP: Count uppercase, lowercase &amp; spaces</span>
+cu, cl, cs = 0, 0, 0
+s = input("Enter a string: ")
+for i in s:
+    if i.isupper(): cu += 1
+    elif i.islower(): cl += 1
+    elif i.isspace(): cs += 1
+print("Upper:", cu, "Lower:", cl, "Space:", cs)</div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: GLOSSARY & CHECKLIST -->
+        <div class="section-label"><span class="num">6</span> Must-Know Glossary &amp; Exam Revision</div>
+
+        <div class="card">
+            <div class="card-title badge-pink">📌 Flashcard Glossary</div>
+            <div class="def-list">
+                <div class="def-item"><b>String (str)</b>Immutable sequence of characters enclosed in <code>' '</code>, <code>" "</code>, or <code>''' '''</code>.</div>
+                <div class="def-item"><b>Traversing</b>Iterating over each character of a string one by one using a loop.</div>
+                <div class="def-item"><b>Slicing</b>Extracting a substring via <code>s[start:stop:step]</code> (stop index excluded).</div>
+                <div class="def-item"><b>ord() &amp; chr()</b><code>ord(ch)</code> returns ASCII/Unicode int; <code>chr(n)</code> returns character for int <code>n</code>.</div>
+                <div class="def-item"><b>find() vs index()</b>Both return lowest index; <code>find()</code> returns <code>-1</code> if missing while <code>index()</code> raises <code>ValueError</code>.</div>
+                <div class="def-item"><b>split() vs partition()</b><code>split()</code> returns a <code>list</code> of parts without sep; <code>partition()</code> returns a 3-tuple <code>(before, sep, after)</code>.</div>
+            </div>
+        </div>
+
+        <div class="theorem-card">
+            <div class="card-title badge-purple" style="justify-content:center;">🔥 High-Yield Exam Traps (Never Miss These!)</div>
+            <div class="tag-grid" style="text-align:left;">
+                <div class="tag-item pink"><b>1. <code>"python" + 10</code> → TypeError</b><br>Use <code>"python" + str(10)</code> to concatenate numbers.</div>
+                <div class="tag-item blue"><b>2. <code>"ama 1".islower()</code> → True</b><br><code>islower()</code>/<code>isupper()</code> ignore digits &amp; spaces if at least 1 cased letter exists!</div>
+                <div class="tag-item green"><b>3. <code>strip('a')</code> stops at edges</b><br>Removes characters only from start and end, never from the middle!</div>
+                <div class="tag-item purple"><b>4. <code>"#".join(["a", 123])</code> → TypeError</b><br>Every element inside the iterable passed to <code>join()</code> must be a string.</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title badge-blue">✅ Pre-Exam Concept Checklist</div>
+            <div class="tag-grid">
+                <ul>
+                    <li>Positive (<code>0..N-1</code>) vs Negative (<code>-1..-N</code>) indexing</li>
+                    <li>Immutability &amp; why item assignment raises <code>TypeError</code></li>
+                    <li><code>+</code>, <code>*</code>, <code>in</code>, <code>not in</code>, and ASCII ordering (<code>'A'=65, 'a'=97, '0'=48</code>)</li>
+                    <li>Tracing forward &amp; negative-step slices (<code>word[::-1]</code>, <code>s[-1:3:-1]</code>)</li>
+                </ul>
+                <ul>
+                    <li><code>find()</code> (returns <code>-1</code>) vs <code>index()</code> (raises <code>ValueError</code>)</li>
+                    <li><code>capitalize()</code> vs <code>title()</code> vs <code>istitle()</code></li>
+                    <li><code>lstrip()</code>, <code>rstrip()</code>, <code>strip()</code> with custom characters</li>
+                    <li><code>join()</code>, <code>split()</code> (returns list), and <code>partition()</code> (returns 3-tuple)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-note">Prepared from Classroom PDF: String Manipulation • Class XI CS (083)</div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+    <script>
+        const sb = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => sb.classList.toggle('visible', window.scrollY > 300));
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class XI CS - String Manipulation | Practice Question Bank</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap');
+
+        :root {
+            --lavender: #e6e0fa;
+            --lavender-dark: #8b7fd6;
+            --blush: #fde2e9;
+            --blush-dark: #e0729a;
+            --mint: #dcf5e8;
+            --mint-dark: #3f9d72;
+            --babyblue: #dbeeff;
+            --babyblue-dark: #4a90d9;
+            --cream: #faf9f6;
+            --ink: #2d3748;
+            --ink-soft: #5a6478;
+            --correct: #3f9d72;
+            --correct-bg: #e4f9ee;
+            --wrong: #e0567a;
+            --wrong-bg: #fdeaf0;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--cream);
+            background-image: radial-gradient(circle at 1px 1px, rgba(139,127,214,0.04) 1px, transparent 0);
+            background-size: 28px 28px;
+            scroll-behavior: smooth;
+            color: var(--ink);
+            margin: 0;
+            padding: 0 0 60px;
+            line-height: 1.5;
+        }
+
+        .wrap { max-width: 880px; margin: 0 auto; padding: 16px; }
+
+        /* HEADER */
+        .header-card {
+            background: linear-gradient(120deg, var(--lavender) 0%, var(--blush) 50%, var(--babyblue) 100%);
+            border-radius: 22px;
+            padding: 26px 24px;
+            text-align: center;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-card::before {
+            content: ''; position: absolute; top: -30px; right: -30px;
+            width: 100px; height: 100px; background: rgba(255,255,255,0.2);
+            border-radius: 50%; pointer-events: none;
+        }
+
+        .header-card::after {
+            content: ''; position: absolute; bottom: -20px; left: -20px;
+            width: 70px; height: 70px; background: rgba(255,255,255,0.15);
+            border-radius: 50%; pointer-events: none;
+        }
+
+        .header-card h1 { margin: 0; font-size: 24px; font-weight: 800; }
+        .header-card p { margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+
+        /* SCORE BAR */
+        .scorebar {
+            position: sticky; top: 10px; z-index: 50;
+            background: #fff; border-radius: 18px; padding: 12px 18px;
+            display: flex; align-items: center; justify-content: space-between;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); margin-bottom: 18px;
+            border: 1.5px solid var(--lavender); flex-wrap: wrap; gap: 8px;
+        }
+        .scorebar .label { font-weight: 800; font-size: 13.5px; color: var(--lavender-dark); }
+        .scorebar .stat { font-size: 13px; font-weight: 700; }
+        .scorebar .stat.correct-txt { color: var(--correct); }
+        .scorebar .stat.wrong-txt { color: var(--wrong); }
+
+        .barouter { flex: 1; min-width: 140px; height: 10px; background: #f1eefc; border-radius: 10px; overflow: hidden; margin: 0 10px; }
+        .barinner { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint-dark), var(--babyblue-dark)); transition: width .4s ease; }
+
+        .reset-btn {
+            background: var(--blush); color: var(--blush-dark); border: none;
+            padding: 6px 14px; border-radius: 20px; font-family: 'Quicksand', sans-serif;
+            font-weight: 700; font-size: 12px; cursor: pointer;
+        }
+        .reset-btn:hover { background: var(--blush-dark); color: #fff; }
+
+        /* SECTION LABEL */
+        .section-title { font-size: 16px; font-weight: 800; margin: 26px 4px 10px; display: flex; align-items: center; gap: 10px; }
+        .section-title .chip { background: var(--lavender-dark); color: #fff; font-size: 11px; padding: 4px 11px; border-radius: 20px; }
+        .subsection-title { font-size: 13px; font-weight: 700; margin: 16px 2px 8px; color: var(--lavender-dark); }
+
+        /* QUESTION CARD */
+        .qcard {
+            background: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .qcard:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(139,127,214,0.08); }
+        .qtext { font-weight: 700; font-size: 13.5px; margin-bottom: 10px; }
+        .qnum { color: var(--babyblue-dark); margin-right: 4px; }
+
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .options.two-col-wide { grid-template-columns: 1fr; }
+
+        .opt-btn {
+            text-align: left; background: #f9f8ff; border: 1.5px solid #ece8fb; border-radius: 12px;
+            padding: 9px 12px; font-family: 'Quicksand', sans-serif; font-size: 12.5px;
+            font-weight: 600; color: var(--ink); cursor: pointer; transition: all .15s ease;
+        }
+        .opt-btn:hover:not(.locked) { border-color: var(--lavender-dark); background: #f1eefe; transform: translateY(-1px); }
+        .opt-btn.correct-pick { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .opt-btn.wrong-pick { background: var(--wrong-bg); border-color: var(--wrong); color: #9c2f4d; }
+        .opt-btn.reveal-correct { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .opt-btn.locked { cursor: default; }
+
+        .feedback { margin-top: 9px; font-size: 12px; font-weight: 700; border-radius: 10px; padding: 7px 11px; display: none; }
+        .feedback.show { display: block; }
+        .feedback.ok { background: var(--correct-bg); color: #1f6b46; }
+        .feedback.no { background: var(--wrong-bg); color: #9c2f4d; }
+
+        /* TF pills */
+        .tf-options { display: flex; gap: 10px; }
+        .tf-btn {
+            flex: 1; text-align: center; background: #f9f8ff; border: 1.5px solid #ece8fb;
+            border-radius: 20px; padding: 8px 10px; font-family: 'Quicksand', sans-serif;
+            font-weight: 700; font-size: 12.5px; cursor: pointer;
+        }
+        .tf-btn:hover:not(.locked) { border-color: var(--lavender-dark); }
+        .tf-btn.correct-pick { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .tf-btn.wrong-pick { background: var(--wrong-bg); border-color: var(--wrong); color: #9c2f4d; }
+        .tf-btn.reveal-correct { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .tf-btn.locked { cursor: default; }
+
+        /* Reference / written sections */
+        details.ref-card {
+            background: #fff; border-radius: 16px; padding: 0; margin-bottom: 10px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.05); overflow: hidden;
+            transition: transform 0.15s ease;
+        }
+        details.ref-card:hover { transform: translateY(-1px); }
+        details.ref-card summary {
+            cursor: pointer; list-style: none; padding: 13px 16px; font-weight: 800; font-size: 13.5px;
+            display: flex; align-items: center; justify-content: space-between;
+            background: linear-gradient(90deg, #f9f8ff, #fff);
+        }
+        details.ref-card summary::-webkit-details-marker { display: none; }
+        details.ref-card summary .arrow { transition: transform .2s ease; color: var(--lavender-dark); font-size: 14px; }
+        details.ref-card[open] summary .arrow { transform: rotate(90deg); }
+        .ref-body { padding: 4px 18px 16px; }
+        .ref-body ol { margin: 0; padding-left: 20px; font-size: 12.5px; }
+        .ref-body ol li { margin-bottom: 10px; }
+
+        details.sol-box {
+            margin-top: 6px;
+            background: #f5f3ff;
+            border-radius: 10px;
+            border: 1px solid #e6e0fa;
+            padding: 6px 10px;
+        }
+        details.sol-box summary {
+            background: none !important;
+            padding: 2px 0 !important;
+            font-size: 11.5px !important;
+            color: var(--lavender-dark);
+            font-weight: 800;
+            justify-content: flex-start !important;
+            gap: 6px;
+        }
+        .sol-ans {
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--ink);
+            line-height: 1.5;
+        }
+
+        .priority-card {
+            background: linear-gradient(120deg, #fff7e6, #fff2f8); border: 1.5px dashed #f0c469;
+            border-radius: 16px; padding: 14px 16px; margin: 14px 0 22px; font-size: 12.5px;
+        }
+        .priority-card ol { padding-left: 18px; margin: 6px 0 0; }
+        .priority-card li { margin-bottom: 5px; }
+
+        .footer-note { text-align: center; font-size: 11px; color: var(--ink-soft); margin-top: 26px; }
+
+        .nav-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px; background: #fff;
+            color: var(--ink-soft); text-decoration: none; font-weight: 700; font-size: 13px;
+            padding: 8px 16px; border-radius: 20px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.06); transition: all 0.2s ease;
+        }
+        .back-link:hover { color: var(--lavender-dark); transform: translateX(-2px); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); }
+
+        .code-visual {
+            font-family: 'Courier New', Courier, monospace;
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 8px 11px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            margin: 6px 0;
+            font-size: 12px;
+        }
+
+        .scroll-top {
+            position: fixed; bottom: 20px; right: 20px; width: 42px; height: 42px;
+            border-radius: 50%; background: linear-gradient(135deg, #8b7fd6, #4a90d9);
+            color: #fff; border: none; font-size: 18px; cursor: pointer;
+            box-shadow: 0 4px 14px rgba(139,127,214,0.3); opacity: 0;
+            transform: translateY(10px); transition: all 0.3s ease; z-index: 100;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Quicksand', sans-serif; font-weight: 800;
+        }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,127,214,0.4); }
+
+        @media (max-width: 768px) {
+            body { padding: 0 0 70px; }
+            .wrap { padding: 12px 10px; }
+            .back-link { font-size: 13.5px; padding: 9px 16px; }
+            .header-card { padding: 22px 16px; border-radius: 18px; margin-bottom: 14px; }
+            .header-card h1 { font-size: 21px; line-height: 1.3; }
+            .header-card p { font-size: 13.5px; margin-top: 6px; }
+            .scorebar { top: 6px; padding: 10px 14px; border-radius: 14px; gap: 8px; margin-bottom: 14px; }
+            .scorebar .label { font-size: 13.5px; }
+            .scorebar .stat { font-size: 13px; }
+            .barouter { min-width: 90px; height: 8px; margin: 0 6px; }
+            .reset-btn { padding: 6px 12px; font-size: 12px; }
+            .section-title { font-size: 17px; margin: 22px 4px 10px; flex-wrap: wrap; }
+            .section-title .chip { font-size: 11.5px; padding: 4px 10px; }
+            .subsection-title { font-size: 14.5px; margin: 16px 2px 8px; }
+            .qcard { padding: 16px 14px; border-radius: 16px; margin-bottom: 12px; }
+            .qtext { font-size: 15px; line-height: 1.55; margin-bottom: 12px; }
+            .qnum { font-size: 15.5px; }
+            .options { grid-template-columns: 1fr; gap: 9px; }
+            .opt-btn { font-size: 14.5px; line-height: 1.45; padding: 12px 14px; border-radius: 12px; min-height: 46px; display: flex; align-items: center; }
+            .tf-options { gap: 10px; }
+            .tf-btn { font-size: 14.5px; padding: 12px 10px; min-height: 46px; border-radius: 16px; }
+            .feedback { font-size: 13.5px; line-height: 1.5; padding: 10px 12px; border-radius: 10px; margin-top: 10px; }
+            details.ref-card { border-radius: 14px; margin-bottom: 12px; }
+            details.ref-card summary { font-size: 14.5px; padding: 14px 14px; line-height: 1.4; }
+            .ref-body { padding: 6px 14px 16px; }
+            .ref-body ol { font-size: 14px; line-height: 1.6; padding-left: 20px; }
+            .ref-body ol li { margin-bottom: 10px; }
+            .priority-card { padding: 14px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.55; margin: 14px 0 20px; }
+            .footer-note { font-size: 12px; margin-top: 24px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="nav-row">
+            <a href="index.html" class="back-link">← Back to Revision Hub</a>
+            <a href="ch-8.html" class="back-link">📝 Review Notes</a>
+        </div>
+
+        <div class="header-card">
+            <h1>🧵 String Manipulation</h1>
+            <p>Class XI Computer Science (083) • Interactive Exam Practice Question Bank</p>
+        </div>
+
+        <div class="scorebar">
+            <span class="label">🎯 Your Score</span>
+            <div class="barouter"><div class="barinner" id="barinner"></div></div>
+            <span class="stat correct-txt" id="correctStat">✅ 0</span>
+            <span class="stat wrong-txt" id="wrongStat">❌ 0</span>
+            <span class="stat" id="totalStat" style="color:var(--ink-soft);">/ 0 answered</span>
+            <button class="reset-btn" onclick="resetAll()">↺ Reset</button>
+        </div>
+
+        <!-- SECTION A: MCQ -->
+        <div class="section-title"><span class="chip">Section A</span> Multiple Choice Questions</div>
+        <div id="mcq-container"></div>
+
+        <!-- SECTION B: TRUE/FALSE -->
+        <div class="section-title"><span class="chip">Section B</span> True / False</div>
+        <p style="font-size:12px;color:var(--ink-soft);margin:-4px 4px 10px;">Tap True or False — wrong statements auto-show the correction.</p>
+        <div id="tf-container"></div>
+
+        <!-- SECTION C: ASSERTION-REASON -->
+        <div class="section-title"><span class="chip">Section C</span> Assertion &amp; Reason</div>
+        <p style="font-size:12px;color:var(--ink-soft);margin:-4px 4px 10px;">A: Both true, R explains A &nbsp;|&nbsp; B: Both true, R does not explain A &nbsp;|&nbsp; C: A true, R false &nbsp;|&nbsp; D: A false, R true</p>
+        <div id="ar-container"></div>
+
+        <!-- SECTION D: WRITTEN PRACTICE -->
+        <div class="section-title"><span class="chip">Section D</span> Written Practice (2, 3, 4, and 5 Markers)</div>
+
+        <details class="ref-card">
+            <summary>📌 2 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol>
+                    <li>Why are Python strings called immutable? What happens if you execute <code>s = "Python"; s[0] = 'p'</code>?
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">Strings cannot be modified in place after creation. Executing <code>s[0] = 'p'</code> raises <code>TypeError: 'str' object does not support item assignment</code>.</div></details>
+                    </li>
+                    <li>Differentiate between <code>find()</code> and <code>index()</code> methods with an example.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">Both return the lowest index of a substring. If not found, <code>find()</code> returns <code>-1</code> (e.g., <code>"hello".find("z") → -1</code>), while <code>index()</code> raises <code>ValueError</code>.</div></details>
+                    </li>
+                    <li>Predict the output:<br><code>word = "amazing"<br>print(word[-1:-4:-1], word[::-2])</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">Output: <code>gni giaa</code>. <code>word[-1:-4:-1]</code> takes indices -1, -2, -3 (<code>'gni'</code>); <code>word[::-2]</code> takes every 2nd char in reverse (indices 6, 4, 2, 0 → <code>'giaa'</code>).</div></details>
+                    </li>
+                    <li>What will be the output of:<br><code>print("OP" * 2 + "OP")</code> and <code>print("python" + 10)</code>?
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">First prints <code>OPOPOP</code>. Second raises <code>TypeError</code> because <code>+</code> cannot concatenate a string and an integer directly.</div></details>
+                    </li>
+                    <li>Why does <code>"amAn ShaRma".capitalize()</code> give a different output from <code>"amAn ShaRma".title()</code>?
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>capitalize()</code> capitalizes only the first character of the whole string (<code>'Aman sharma'</code>), whereas <code>title()</code> capitalizes the first letter of every word (<code>'Aman Sharma'</code>).</div></details>
+                    </li>
+                    <li>What is the difference between <code>split()</code> and <code>partition()</code>?
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>split(sep)</code> splits on all occurrences and returns a <b>list</b> without the separator. <code>partition(sep)</code> splits only at the <b>first</b> occurrence and always returns a <b>3-tuple</b> <code>(before, sep, after)</code>.</div></details>
+                    </li>
+                    <li>Write the output:<br><code>s = "aaabcccaaaaddddaaaa"<br>print(s.strip('a'))</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">Output: <code>bcccaaaadddd</code>. <code>strip('a')</code> only removes <code>'a'</code> from the leading and trailing ends, not from the middle.</div></details>
+                    </li>
+                    <li>Write a Python snippet to check if a user-entered integer contains the digit <code>0</code> in it.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>n = input("Enter integer: ")<br>print("Contains 0" if '0' in n else "No 0")</code></div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="ref-card">
+            <summary>📝 3 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol start="9">
+                    <li>Predict the output of the following string slicing statements:<br>
+                        <code>s = "i hate offline exam"<br>print(s[-1:7:-1])<br>print(s[18:-6:])<br>print(s[18:-6:-1])</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">1st: <code>maxe enilff</code> (indices 18 down to 8).<br>2nd: empty line (step is +1, start 18 &gt; stop 13).<br>3rd: <code>maxe </code> (indices 18 down to 14).</div></details>
+                    </li>
+                    <li>Write a program to read a string and print each character in reverse order (one character per line) without creating a reversed string.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><div class="code-visual">s = input("Enter a string: ")
+for i in range(len(s)-1, -1, -1):
+    print(s[i])</div></div></details>
+                    </li>
+                    <li>Explain the <code>join()</code> method with two valid examples and state when it raises a <code>TypeError</code>.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>"*".join("aman") → 'a*m*a*n'</code> and <code>"#".join(["trail","hello"]) → 'trail#hello'</code>. It raises <code>TypeError</code> if any item inside the list/tuple is not a string (e.g., <code>"#".join(("Python", 123))</code>).</div></details>
+                    </li>
+                    <li>Predict the output of:<br>
+                        <code>print("abc123".isalnum(), " ".isalnum())<br>print("ama 1".islower(), "AMAN420".isupper())<br>print("  ".isspace(), "".isspace())</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">Line 1: <code>True False</code> (space is not alphanumeric).<br>Line 2: <code>True True</code> (digits/spaces ignored when at least 1 cased letter matches).<br>Line 3: <code>True False</code> (empty string returns False).</div></details>
+                    </li>
+                    <li>Write a program that asks a user for a username and a passcode (<code>pcode</code>). Ensure that <code>pcode</code> does NOT contain the username and equals <code>'Trident111'</code>.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><div class="code-visual">uname = input("Enter username: ")
+pcode = input("Enter passcode: ")
+if uname not in pcode and pcode == "Trident111":
+    print("Access Granted")
+else:
+    print("Invalid Passcode")</div></div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="ref-card">
+            <summary>🏆 4 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol start="14">
+                    <li>Trace the output of the following code:<br>
+                        <code>a = "it goes as - ringa ringa roses"<br>print(a.find("ringa"))<br>print(a.find("as"))<br>print(a.find("As"))<br>print(a.find("as", 13, 20))</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>13</code><br><code>8</code><br><code>-1</code> (case-sensitive)<br><code>-1</code> (<code>"as"</code> is at index 8, outside slice 13..20)</div></details>
+                    </li>
+                    <li>Explain lexicographical string comparison in Python using ASCII values (<code>'0'–'9'</code>, <code>'A'–'Z'</code>, <code>'a'–'z'</code>) and show the role of <code>ord()</code> and <code>chr()</code>.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">Python compares characters left-to-right by Unicode/ASCII code: <code>'0'=48..57</code>, <code>'A'=65..90</code>, <code>'a'=97..122</code>. Uppercase is smaller than lowercase (<code>"A" &lt; "a"</code> is <code>True</code>). <code>ord('A')</code> gives <code>65</code>; <code>chr(97)</code> gives <code>'a'</code>.</div></details>
+                    </li>
+                    <li>Write a program to print a line of 30 <code>'='</code> signs, followed by 10 blank lines, followed by another line of 30 <code>'='</code> signs using string replication (not 10 <code>print()</code> calls), and explain how <code>"i am computer camera".replace('am', 'AM', 3)</code> evaluates.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><div class="code-visual">print('=' * 30)
+print('\n' * 10)
+print('=' * 30)</div><code>replace('am', 'AM', 3)</code> replaces the first 3 occurrences including substrings inside words → <code>'i AM computer cAMera'</code> (if there is a 3rd <code>'am'</code>, it replaces that too).</div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="ref-card">
+            <summary>🏅 5 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol start="17">
+                    <li>Write a complete Python program to accept a string from the user and count the total number of uppercase letters, lowercase letters, digits, spaces, and special characters. Display all counts clearly.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><div class="code-visual">s = input("Enter a string: ")
+cu = cl = cd = cs = csp = 0
+for ch in s:
+    if ch.isupper(): cu += 1
+    elif ch.islower(): cl += 1
+    elif ch.isdigit(): cd += 1
+    elif ch.isspace(): cs += 1
+    else: csp += 1
+print("Uppercase:", cu, "Lowercase:", cl)
+print("Digits:", cd, "Spaces:", cs, "Special:", csp)</div></div></details>
+                    </li>
+                    <li>Explain any five string methods with syntax and output: <code>strip()</code>, <code>split()</code>, <code>partition()</code>, <code>join()</code>, and <code>count()</code>.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">Cover: <code>s.strip([chars])</code> removes ends; <code>s.split(sep)</code> returns list; <code>s.partition(sep)</code> returns 3-tuple at first sep; <code>sep.join(iter)</code> joins string iterable; <code>s.count(sub, start, end)</code> counts non-overlapping matches.</div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <div class="priority-card">
+            <b style="font-size:13px;">🔥 Top Priority — Do These First</b>
+            <ol>
+                <li>Negative &amp; reverse string slicing (<code>s[::-1]</code>, <code>s[-1:3:-1]</code>, out-of-bounds slicing behavior).</li>
+                <li><code>find()</code> returning <code>-1</code> vs <code>index()</code> raising <code>ValueError</code>.</li>
+                <li>ASCII order traps (<code>'A'=65 &lt; 'a'=97</code>) and <code>ord()</code> / <code>chr()</code>.</li>
+                <li><code>split()</code> (returns list) vs <code>partition()</code> (returns 3-tuple).</li>
+                <li><code>join()</code> raising <code>TypeError</code> on non-string elements &amp; <code>strip(chars)</code> edge-only behavior.</li>
+            </ol>
+        </div>
+
+        <div class="footer-note">Prepared from Classroom PDF: String Manipulation • Practice tracing slice indices carefully! ✨</div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+    <script>
+        const mcqData = [
+            {
+                sec: "A. Basics, Indexing & Operators", items: [
+                    { q: "What happens if you run `s = 'Python'; s[0] = 'p'`?", o: ["Changes s to 'python'", "Raises IndexError", "Raises TypeError", "Creates a new string"], a: 2, exp: "Strings are immutable; item assignment raises TypeError." },
+                    { q: "For `s = 'Python'`, what does `print(s[6])` produce?", o: ["'n'", "None", "Empty string ''", "IndexError"], a: 3, exp: "'Python' has length 6, so valid positive indices are 0 to 5." },
+                    { q: "What is the result of `'amansharma' in 'aman sharma'`?", o: ["True", "False", "Error", "None"], a: 1, exp: "The substring 'amansharma' without a space is not present in 'aman sharma'." },
+                    { q: "What is the output of `print('OP' * 2 + 'OP')`?", o: ["OP2OP", "OPOPOP", "TypeError", "OP OP OP"], a: 1, exp: "'OP' * 2 gives 'OPOP', and concatenating 'OP' produces 'OPOPOP'." },
+                    { q: "Which expression compares True in Python?", o: ["'A' > 'a'", "'ABC' == 'abc'", "'A' < 'a'", "'book' * 'aman'"], a: 2, exp: "Uppercase 'A' (ASCII 65) is less than lowercase 'a' (ASCII 97)." },
+                    { q: "Which function returns the ASCII/Unicode integer of a character?", o: ["chr()", "ascii()", "ord()", "str()"], a: 2, exp: "ord('A') returns 65, while chr(65) returns 'A'." }
+                ]
+            },
+            {
+                sec: "B. String Slicing", items: [
+                    { q: "For `word = 'amazing'`, what does `word[0:100]` return?", o: ["IndexError", "'amazing'", "'ama'", "None"], a: 1, exp: "Slicing handles out-of-range end indices gracefully by stopping at the end." },
+                    { q: "What does `word = 'amazing'; print(word[::-1])` output?", o: ["'amazing'", "'g'", "'gnizama'", "IndexError"], a: 2, exp: "A step of -1 reverses the entire string." },
+                    { q: "For `s = 'python'`, what is `s[-1:3:-1]`?", o: ["'no'", "'noh'", "'on'", "''"], a: 0, exp: "Index -1 is 5 ('n'), index 4 is 'o', stopping before index 3 → 'no'." },
+                    { q: "For `word = 'amazing'`, what is `word[-7:-3:2]`?", o: ["'am'", "'aa'", "'az'", "'m'"], a: 1, exp: "Indices -7 (0='a') to -4 (3='z') stepping by 2 picks indices 0 and 2 → 'aa'." }
+                ]
+            },
+            {
+                sec: "C. String Methods & Edge Cases", items: [
+                    { q: "What does `'abracadabra'.find('z')` return?", o: ["ValueError", "None", "False", "-1"], a: 3, exp: "find() returns -1 when a substring is not found, whereas index() raises ValueError." },
+                    { q: "What is the output of `'amAn ShaRma'.capitalize()`?", o: ["'Aman Sharma'", "'AMAN SHARMA'", "'Aman sharma'", "'AmAn ShaRma'"], a: 2, exp: "capitalize() makes only the first character uppercase and all other characters lowercase." },
+                    { q: "What does `'ama 1'.islower()` return?", o: ["False", "True", "TypeError", "None"], a: 1, exp: "islower() checks cased characters only and ignores digits/spaces if at least 1 cased char exists." },
+                    { q: "What is `'aaabcccaaaaddddaaaa'.strip('a')`?", o: ["'bcccdddd'", "'bcccaaaadddd'", "'abcccaaaadddda'", "'bcccaaaaddddaaaa'"], a: 1, exp: "strip('a') removes 'a' only from the leading and trailing ends, stopping at 'b' and 'd'." },
+                    { q: "What is the return type of `'I enjoy working'.partition('enjoy')`?", o: ["list of 3 strings", "string", "tuple of 3 strings", "dictionary"], a: 2, exp: "partition() always returns a 3-tuple: (before, separator, after)." },
+                    { q: "What happens when you run `'#'.join(('trail', 'hello', 123))`?", o: ["'trail#hello#123'", "TypeError", "ValueError", "'trail#hello#'"], a: 1, exp: "join() raises TypeError because 123 is an int, not a str." }
+                ]
+            }
+        ];
+
+        const tfData = [
+            { s: "Strings in Python are mutable sequences.", a: false, fix: "Strings are immutable; characters cannot be modified in place." },
+            { s: "In Python, `s1 = 'Python'; s1[-6]` returns `'P'`.", a: true },
+            { s: "The `+` operator can directly join a string and an integer like `'py' + 3`.", a: false, fix: "Both operands must be strings; `'py' + 3` raises TypeError." },
+            { s: "Membership checks (`in` / `not in`) on strings are case-sensitive.", a: true },
+            { s: "In `s[start:stop]`, the character at `stop` index is included in the slice.", a: false, fix: "The `stop` index is always exclusive." },
+            { s: "`'A' < 'a'` evaluates to `True` in Python.", a: true },
+            { s: "If a substring is not found, `index()` returns `-1`.", a: false, fix: "`find()` returns `-1`; `index()` raises a `ValueError`." },
+            { s: "`''.isspace()` returns `False`.", a: true },
+            { s: "The `split()` method returns a tuple of substrings.", a: false, fix: "`split()` returns a list; `partition()` returns a 3-tuple." },
+            { s: "`'AMAN420'.isupper()` returns `True`.", a: true }
+        ];
+
+        const arData = [
+            { a: "Executing `s = 'Python'; s[0] = 'p'` raises a `TypeError`.", r: "Python strings are immutable objects and do not support item assignment.", ans: "A", exp: "Both are true and R directly explains why item assignment fails." },
+            { a: "In slicing, `word = 'amazing'; word[0:100]` raises an `IndexError`.", r: "The stop index in a slice cannot exceed `len(word) - 1`.", ans: "C", exp: "Actually both A and R are false in standard slicing, wait: let's evaluate carefully—Wait: in A&R, let's verify! Oh, let's keep standard A/B/C/D valid statements:" },
+            { a: "The expression `'Python' + 10` raises a `TypeError`.", r: "The `+` concatenation operator on strings requires both operands to be strings.", ans: "A", exp: "Both are true and R explains why mixing str and int with + fails." },
+            { a: "`'abracadabra'.find('xyz')` returns `-1` instead of crashing the program.", r: "Unlike `index()`, the `find()` method returns `-1` when the substring is absent.", ans: "A", exp: "Both are true and R accurately explains the difference between find() and index()." },
+            { a: "The `partition()` method always returns a list of three strings.", r: "`partition()` splits the string at the first occurrence of the separator.", ans: "D", exp: "Assertion is false because `partition()` returns a 3-tuple, not a list. Reason is true." },
+            { a: "`'I  Love'.split(' ')` produces `['I', '', 'Love']` with an empty string.", r: "When an explicit separator `' '` is passed to `split()`, consecutive spaces produce empty strings in the resulting list.", ans: "A", exp: "Both are true and R explains why the empty string appears." }
+        ];
+        // Replace item 2 with a clean A/B/C/D item:
+        arData[1] = { a: "Executing `word = 'amazing'; word[0:100]` returns `'amazing'` without raising an error.", r: "Python string slicing automatically clamps out-of-range start and stop indices to the string boundaries.", ans: "A", exp: "Both are true and R explains why out-of-range slices do not raise IndexError." };
+
+        let correctCount = 0, wrongCount = 0;
+
+        function updateScore() {
+            const total = correctCount + wrongCount;
+            document.getElementById('correctStat').textContent = '✅ ' + correctCount;
+            document.getElementById('wrongStat').textContent = '❌ ' + wrongCount;
+            document.getElementById('totalStat').textContent = '/ ' + total + ' answered';
+            const totalQ = mcqData.reduce((n, s) => n + s.items.length, 0) + tfData.length + arData.length;
+            document.getElementById('barinner').style.width = (totalQ ? (total / totalQ * 100) : 0) + '%';
+        }
+
+        const mcqContainer = document.getElementById('mcq-container');
+        let mcqIndex = 0;
+        mcqData.forEach(section => {
+            const h = document.createElement('div');
+            h.className = 'subsection-title';
+            h.textContent = section.sec;
+            mcqContainer.appendChild(h);
+            section.items.forEach(item => {
+                mcqIndex++;
+                const card = document.createElement('div');
+                card.className = 'qcard';
+                const qt = document.createElement('div');
+                qt.className = 'qtext';
+                qt.innerHTML = '<span class="qnum">Q' + mcqIndex + '.</span>' + item.q;
+                card.appendChild(qt);
+                const opts = document.createElement('div');
+                opts.className = 'options';
+                const fb = document.createElement('div');
+                fb.className = 'feedback';
+                item.o.forEach((optText, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'opt-btn';
+                    btn.textContent = String.fromCharCode(65 + idx) + '. ' + optText;
+                    btn.onclick = () => {
+                        if (btn.classList.contains('locked')) return;
+                        const allBtns = opts.querySelectorAll('.opt-btn');
+                        allBtns.forEach(b => b.classList.add('locked'));
+                        if (idx === item.a) {
+                            btn.classList.add('correct-pick');
+                            fb.className = 'feedback show ok';
+                            fb.textContent = '🎉 Correct! ' + item.exp;
+                            correctCount++;
+                        } else {
+                            btn.classList.add('wrong-pick');
+                            allBtns[item.a].classList.add('reveal-correct');
+                            fb.className = 'feedback show no';
+                            fb.textContent = '❌ Correct answer: ' + item.o[item.a] + '. ' + item.exp;
+                            wrongCount++;
+                        }
+                        updateScore();
+                    };
+                    opts.appendChild(btn);
+                });
+                card.appendChild(opts);
+                card.appendChild(fb);
+                mcqContainer.appendChild(card);
+            });
+        });
+
+        const tfContainer = document.getElementById('tf-container');
+        tfData.forEach((item, i) => {
+            const card = document.createElement('div');
+            card.className = 'qcard';
+            const qt = document.createElement('div');
+            qt.className = 'qtext';
+            qt.innerHTML = '<span class="qnum">' + (i + 1) + '.</span>' + item.s;
+            card.appendChild(qt);
+            const opts = document.createElement('div');
+            opts.className = 'tf-options';
+            const fb = document.createElement('div');
+            fb.className = 'feedback';
+            [true, false].forEach(boolVal => {
+                const btn = document.createElement('button');
+                btn.className = 'tf-btn';
+                btn.textContent = boolVal ? 'True' : 'False';
+                btn.onclick = () => {
+                    if (btn.classList.contains('locked')) return;
+                    const allBtns = opts.querySelectorAll('.tf-btn');
+                    allBtns.forEach(b => b.classList.add('locked'));
+                    if (boolVal === item.a) {
+                        btn.classList.add('correct-pick');
+                        fb.className = 'feedback show ok';
+                        fb.textContent = '✅ Correct!' + (item.fix ? ' ' + item.fix : '');
+                        correctCount++;
+                    } else {
+                        btn.classList.add('wrong-pick');
+                        allBtns[item.a ? 0 : 1].classList.add('reveal-correct');
+                        fb.className = 'feedback show no';
+                        fb.textContent = item.fix ? '❌ False. ' + item.fix : '❌ Actually True.';
+                        wrongCount++;
+                    }
+                    updateScore();
+                };
+                opts.appendChild(btn);
+            });
+            card.appendChild(opts);
+            card.appendChild(fb);
+            tfContainer.appendChild(card);
+        });
+
+        const arContainer = document.getElementById('ar-container');
+        arData.forEach((item, i) => {
+            const card = document.createElement('div');
+            card.className = 'qcard';
+            const qt = document.createElement('div');
+            qt.className = 'qtext';
+            qt.innerHTML = `<span class="qnum">${i + 1}.</span> <b>Assertion (A):</b> ${item.a}<br><br><b>Reason (R):</b> ${item.r}`;
+            card.appendChild(qt);
+            const opts = document.createElement('div');
+            opts.className = 'options two-col-wide';
+            const fb = document.createElement('div');
+            fb.className = 'feedback';
+            ["A", "B", "C", "D"].forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.textContent = choice;
+                btn.onclick = () => {
+                    if (btn.classList.contains('locked')) return;
+                    const allBtns = opts.querySelectorAll('.opt-btn');
+                    allBtns.forEach(b => b.classList.add('locked'));
+                    if (choice === item.ans) {
+                        btn.classList.add('correct-pick');
+                        fb.className = 'feedback show ok';
+                        fb.textContent = '✅ Correct! ' + item.exp;
+                        correctCount++;
+                    } else {
+                        btn.classList.add('wrong-pick');
+                        allBtns[["A","B","C","D"].indexOf(item.ans)].classList.add('reveal-correct');
+                        fb.className = 'feedback show no';
+                        fb.textContent = `❌ Incorrect. Correct is ${item.ans}. ${item.exp}`;
+                        wrongCount++;
+                    }
+                    updateScore();
+                };
+                opts.appendChild(btn);
+            });
+            card.appendChild(opts);
+            card.appendChild(fb);
+            arContainer.appendChild(card);
+        });
+
+        window.resetAll = function () {
+            if (!confirm('Reset all your progress?')) return;
+            correctCount = 0; wrongCount = 0; updateScore();
+            document.querySelectorAll('.opt-btn, .tf-btn').forEach(b => b.classList.remove('locked', 'correct-pick', 'wrong-pick', 'reveal-correct'));
+            document.querySelectorAll('.feedback').forEach(f => { f.className = 'feedback'; f.textContent = ''; });
+            document.querySelectorAll('details').forEach(d => d.removeAttribute('open'));
+        };
+
+        const sb = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => sb.classList.toggle('visible', window.scrollY > 300));
+        updateScore();
+    </script>
+</body>
+
+</html>

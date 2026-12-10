@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class XI CS - List Manipulation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap');
+
+        :root {
+            --lavender: #e6e0fa;
+            --lavender-dark: #8b7fd6;
+            --blush: #fde2e9;
+            --blush-dark: #e0729a;
+            --mint: #dcf5e8;
+            --mint-dark: #4a9d78;
+            --babyblue: #dbeeff;
+            --babyblue-dark: #4a90d9;
+            --cream: #faf9f6;
+            --ink: #2d3748;
+            --ink-soft: #5a6478;
+        }
+
+        @page { size: A4 portrait; margin: 12mm; }
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--cream);
+            background-image: radial-gradient(circle at 1px 1px, rgba(139,127,214,0.04) 1px, transparent 0);
+            background-size: 28px 28px;
+            scroll-behavior: smooth;
+            color: var(--ink);
+            line-height: 1.45;
+            margin: 0;
+            padding: 6px;
+            font-size: 12.5px;
+        }
+
+        .wrap { max-width: 900px; margin: 0 auto; padding: 10px; }
+
+        @media print {
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            .back-link, .scroll-top { display: none !important; }
+        }
+
+        h1, h2, h3 { font-family: 'Quicksand', sans-serif; margin: 0; }
+
+        .header-card {
+            background: linear-gradient(120deg, var(--lavender) 0%, var(--blush) 50%, var(--babyblue) 100%);
+            border-radius: 20px; padding: 20px 24px; text-align: center; margin-bottom: 14px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05); break-inside: avoid; position: relative; overflow: hidden;
+        }
+        .header-card::before { content: ''; position: absolute; top: -30px; right: -30px; width: 100px; height: 100px; background: rgba(255,255,255,0.2); border-radius: 50%; pointer-events: none; }
+        .header-card::after { content: ''; position: absolute; bottom: -20px; left: -20px; width: 70px; height: 70px; background: rgba(255,255,255,0.15); border-radius: 50%; pointer-events: none; }
+        .header-card h1 { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: 0.3px; }
+        .header-card p { margin: 6px 0 0; font-size: 12px; color: var(--ink-soft); font-weight: 600; }
+        .header-tags { display: flex; justify-content: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+        .htag { background: rgba(255, 255, 255, 0.65); border-radius: 20px; padding: 4px 12px; font-size: 10.5px; font-weight: 700; color: var(--ink-soft); }
+
+        .section-label { font-size: 13px; font-weight: 800; margin: 14px 2px 8px; display: flex; align-items: center; gap: 8px; break-after: avoid; }
+        .section-label .num { background: var(--lavender-dark); color: #fff; width: 20px; height: 20px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10.5px; }
+
+        .card {
+            background: #fff; border-radius: 16px; padding: 14px 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03), 0 6px 16px rgba(0,0,0,0.04);
+            transition: transform 0.2s ease, box-shadow 0.2s ease; border: 1px solid rgba(0, 0, 0, 0.04);
+            break-inside: avoid; margin-bottom: 12px;
+        }
+        .card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(139,127,214,0.08), 0 2px 6px rgba(0,0,0,0.03); }
+        .card-title { font-size: 13.5px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+
+        .badge-pink { color: var(--blush-dark); }
+        .badge-purple { color: var(--lavender-dark); }
+        .badge-blue { color: var(--babyblue-dark); }
+        .badge-green { color: var(--mint-dark); }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+        p.note { font-size: 11.5px; color: var(--ink-soft); margin: 4px 0 8px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 6px; }
+        th { background: var(--lavender); color: #4b3f91; padding: 7px 9px; text-align: left; font-weight: 700; }
+        th:first-child { border-radius: 8px 0 0 8px; }
+        th:last-child { border-radius: 0 8px 8px 0; }
+        td { padding: 6px 9px; border-bottom: 1px solid #f1f1f1; vertical-align: top; }
+        tr:nth-child(even) td { background: #faf8ff; }
+
+        ul, ol { margin: 0; padding-left: 16px; font-size: 11.5px; }
+        li { margin-bottom: 4px; }
+
+        .tag-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 11.5px; }
+        .tag-item { background: #fdf4ff; border-radius: 10px; padding: 8px 10px; border-left: 3px solid #d946ef; transition: transform 0.15s ease; }
+        .tag-item:hover { transform: translateX(3px); }
+        .tag-item.blue { background: #f0f8ff; border-left-color: var(--babyblue-dark); }
+        .tag-item.green { background: #f2fbf6; border-left-color: var(--mint-dark); }
+        .tag-item.purple { background: #f6f5fc; border-left-color: var(--lavender-dark); }
+        .tag-item.pink { background: #fff5f8; border-left-color: var(--blush-dark); }
+
+        .callout { background: #fff7e6; border: 1.5px dashed #f0c469; border-radius: 12px; padding: 8px 12px; font-size: 11.5px; color: #7a5c14; margin-top: 8px; break-inside: avoid; }
+
+        .def-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+        .def-item { font-size: 11px; padding: 7px 9px; background: #f9f8ff; border-radius: 8px; }
+        .def-item b { color: var(--lavender-dark); display: block; font-size: 11.5px; margin-bottom: 1px; }
+
+        .code-visual {
+            background: #2d3748; color: #e2e8f0; border-radius: 12px; padding: 10px 14px; margin: 6px 0;
+            font-family: 'Courier New', Courier, monospace; font-size: 11.5px; line-height: 1.6;
+            border-left: 3px solid var(--mint-dark); text-align: left; white-space: pre-wrap; overflow-x: auto;
+        }
+        .code-visual .result { font-weight: 800; color: #68d391; margin-top: 4px; display: block; }
+        .code-visual .error { color: #feb2b2; font-weight: 700; display: block; }
+        .code-visual .cmt { color: #a0aec0; }
+
+        .theorem-card { background: linear-gradient(120deg, #fff7e6, #fff2f8); border: 1.5px dashed #f0c469; border-radius: 14px; padding: 12px 14px; margin: 8px 0 12px; font-size: 12px; text-align: center; }
+
+        .nav-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        .back-link {
+            display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink-soft);
+            text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 16px; border-radius: 20px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.06);
+            margin: 6px 0 12px 4px; transition: all 0.2s ease;
+        }
+        .back-link:hover { color: var(--lavender-dark); transform: translateX(-2px); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); }
+
+        .footer-note { text-align: center; font-size: 11px; color: var(--ink-soft); margin-top: 16px; }
+        .scroll-top {
+            position: fixed; bottom: 20px; right: 20px; width: 42px; height: 42px; border-radius: 50%;
+            background: linear-gradient(135deg, #8b7fd6, #4a90d9); color: #fff; border: none; font-size: 18px;
+            cursor: pointer; box-shadow: 0 4px 14px rgba(139,127,214,0.3); opacity: 0; transform: translateY(10px);
+            transition: all 0.3s ease; z-index: 100; display: flex; align-items: center; justify-content: center;
+            font-family: 'Quicksand', sans-serif; font-weight: 800;
+        }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,127,214,0.4); }
+
+        @media (max-width: 768px) {
+            body { font-size: 15px; line-height: 1.6; padding: 12px 10px 50px; }
+            .wrap { padding: 4px; }
+            .back-link { font-size: 13.5px; padding: 9px 16px; margin: 4px 0 12px 2px; }
+            .header-card { padding: 20px 14px; border-radius: 18px; margin-bottom: 14px; }
+            .header-card h1 { font-size: 21px; line-height: 1.3; }
+            .header-card p { font-size: 13px; }
+            .section-label { font-size: 16px; margin: 18px 4px 10px; }
+            .section-label .num { width: 24px; height: 24px; font-size: 12px; }
+            .card { padding: 16px 14px; border-radius: 16px; margin-bottom: 14px; }
+            .card-title { font-size: 15.5px; line-height: 1.35; margin-bottom: 10px; }
+            .grid-2, .grid-3, .tag-grid, .def-list { grid-template-columns: 1fr; gap: 10px; }
+            table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; font-size: 13px; }
+            p, li, .callout, .def-item, .tag-item { font-size: 13.5px; }
+            .code-visual { font-size: 12.5px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="nav-row">
+            <a href="index.html" class="back-link">← Back to Revision Hub</a>
+            <a href="ch-9-question.html" class="back-link">🎯 Practice Questions →</a>
+        </div>
+
+        <div class="header-card">
+            <h1>📋 List Manipulation</h1>
+            <p>Class XI Computer Science (083) • Chapter 9 Detailed Exam Notes</p>
+            <div class="header-tags">
+                <span class="htag">Mutable Sequence</span>
+                <span class="htag">eval(input()) &amp; Slicing</span>
+                <span class="htag">Alias vs Copy</span>
+                <span class="htag">Methods &amp; 2D Lists</span>
+            </div>
+        </div>
+
+        <p class="note" style="text-align:center;">Prepared directly from the classroom PDF <b>"List Manipulation"</b> — structured with memory-ID comparisons, slice modification rules, and 2D list logic for exam success.</p>
+
+        <!-- SECTION 1 -->
+        <div class="section-label"><span class="num">1</span> Introduction &amp; Creating Lists</div>
+
+        <div class="card">
+            <div class="card-title badge-purple">📦 What is a Python List?</div>
+            <ul>
+                <li>A <b>List</b> (<code>&lt;class 'list'&gt;</code>) is an ordered container enclosed in square brackets <code>[ ]</code> that can hold values of <b>any data type</b> (heterogeneous: ints, floats, strings, even other lists).</li>
+                <li>Lists are <b>mutable</b> — you can change, add, or remove elements in place without creating a new list object!</li>
+                <li><b>Syntax:</b> <code>L = [v1, v2, v3, ...]</code> or <code>L = list(sequence)</code>.</li>
+            </ul>
+
+            <div class="grid-3" style="margin-top: 8px; margin-bottom: 0;">
+                <div class="tag-item purple">
+                    <b>Empty List</b><br>
+                    <code>L1 = []</code><br>
+                    <code>L2 = list()</code>
+                </div>
+                <div class="tag-item blue">
+                    <b>Mixed &amp; Long List</b><br>
+                    <code>l5 = [1, 2.3, 'a', "surya"]</code><br>
+                    Can hold mixed types!
+                </div>
+                <div class="tag-item green">
+                    <b>Nested List</b><br>
+                    <code>NL = [[1,2,3], ['a','b']]</code><br>
+                    Lists inside a list!
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title badge-blue">🧬 Creating Lists from Sequences</div>
+                <div class="code-visual">s = "Jobin John"
+l1 = [s]       <span class="cmt"># wraps whole string as 1 item</span>
+l2 = list(s)   <span class="cmt"># splits into characters!</span>
+print(l1)  <span class="result">['Jobin John']</span>
+print(l2)  <span class="result">['J','o','b','i','n',' ','J','o','h','n']</span></div>
+                <p class="note"><b>Trap:</b> <code>list('aryan')</code> creates <code>['a','r','y','a','n']</code>, NOT <code>['aryan']</code>!</p>
+            </div>
+
+            <div class="card">
+                <div class="card-title badge-pink">⚡ Runtime Input: list(input()) vs eval(input())</div>
+                <p><code>eval()</code> evaluates a string as a Python expression (e.g., <code>eval('5+2') → 7</code>).</p>
+                <div class="code-visual"><span class="cmt"># Using list(input()) if user types 12345:</span>
+l = list(input("Enter: "))
+<span class="result">['1', '2', '3', '4', '5']  (all str!)</span>
+
+<span class="cmt"># Using eval(input()) if user types [1,2,3,4,5]:</span>
+l = eval(input("Enter: "))
+<span class="result">[1, 2, 3, 4, 5]  &lt;class 'list'&gt; (actual ints!)</span></div>
+            </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="section-label"><span class="num">2</span> Indexing, Traversal, Comparisons &amp; String Comparison</div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title badge-green">🔍 List vs String (Exam 2-Marker!)</div>
+                <table>
+                    <tr><th>Feature</th><th>String</th><th>List</th></tr>
+                    <tr><td><b>Brackets</b></td><td><code>' '</code>, <code>" "</code>, <code>''' '''</code></td><td><code>[ ]</code></td></tr>
+                    <tr><td><b>Mutability</b></td><td><b>Immutable</b></td><td><b>Mutable</b></td></tr>
+                    <tr><td><b>Similarities</b></td><td colspan="2"><code>len()</code>, +ve/-ve indexing, slicing, <code>in</code>/<code>not in</code>, <code>+</code> concatenation, <code>*</code> replication</td></tr>
+                </table>
+                <div class="code-visual">L = [4, 585, 65, 74, 58, 69, 6]
+print(L[4], L[-2], L[-7], L[7])
+<span class="error">IndexError: list index out of range (L[7] invalid!)</span></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title badge-purple">⚖️ Comparing Lists (&lt;, &lt;=, ==)</div>
+                <ul>
+                    <li><code>==</code> checks exact matching length, nesting, and element values.</li>
+                    <li>Non-equality (<code>&lt;</code>, <code>&gt;</code>) compares <b>element by element</b> and stops as soon as it finds the first differing pair!</li>
+                </ul>
+                <div class="code-visual">[1, 2, 3] == [1, 2, 3]    <span class="result">True</span>
+[1, 2, 3] == [1, [2, 3]]  <span class="result">False (lengths 3 vs 2!)</span>
+[1, 2, 8, 9] &lt; [1, 2]     <span class="result">False (longer prefix wins)</span>
+[1, 2] == ['1', '2']      <span class="result">False (int != str)</span></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title badge-blue">🔁 3 Ways to Traverse a List</div>
+            <div class="grid-3" style="margin-bottom: 0;">
+                <div class="code-visual"><span class="cmt"># 1. Direct for loop</span>
+for ele in l:
+    print(ele, end=" ")</div>
+                <div class="code-visual"><span class="cmt"># 2. Index for loop</span>
+for i in range(0, len(l)):
+    print(i, "--&gt;", l[i])</div>
+                <div class="code-visual"><span class="cmt"># 3. while loop</span>
+i = 0
+while i &lt; len(l):
+    print(i, "--&gt;", l[i])
+    i = i + 1</div>
+            </div>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="section-label"><span class="num">3</span> Operations, Slicing &amp; True Copy vs Alias (High Yield!)</div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title badge-purple">🔗 Joining (+), Replicating (*) &amp; Slicing</div>
+                <ul>
+                    <li><b>Joining (<code>+</code>):</b> Both operands <b>MUST be lists</b>! <code>l1 + 86</code> raises <code>TypeError</code>; wrap as <code>l1 + [86]</code>.</li>
+                    <li><b>Slicing:</b> <code>L[start:stop:step]</code> extracts a sublist (stop excluded).</li>
+                    <li><b>Slice Modification:</b> You can replace a slice of any length with a new list!</li>
+                </ul>
+                <div class="code-visual">L = [10,20,30,40,50,60,70,80,90,100,110,120]
+L[1:5]     <span class="result">[20, 30, 40, 50]</span>
+L[::-1]    <span class="result">[120, 110, ..., 10]</span>
+L[:10:-1]  <span class="result">[120] (index 11 only, stops at 10)</span>
+
+L = ["one", "two", "three"]
+L[0:3] = [6100]
+print(L)   <span class="result">[6100] (3 elements replaced by 1!)</span></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title badge-pink">🪞 Aliasing (b = a) vs True Copy (list(a) / copy())</div>
+                <p>Because lists are mutable, assigning <code>b = a</code> does <b>NOT</b> create a new list — both names point to the <b>same memory address (<code>id()</code>)</b>!</p>
+                <div class="code-visual"><span class="cmt"># Case 1: Alias (b = a) — SAME id()!</span>
+a = [1, 2, 3]
+b = a
+b[0] = 100
+print(a, b)  <span class="result">[100, 2, 3] [100, 2, 3]  (both change!)</span>
+
+<span class="cmt"># Case 2: True Copy (b = list(a) or a.copy())</span>
+a = [1, 2, 3]
+b = a.copy() <span class="cmt"># DIFFERENT id()!</span>
+a[0] = 10; b[0] = 50
+print(a, b)  <span class="result">[10, 2, 3] [50, 2, 3]  (independent!)</span></div>
+            </div>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="section-label"><span class="num">4</span> Built-in Functions &amp; All List Methods</div>
+
+        <div class="card">
+            <div class="card-title badge-green">📊 Built-in Functions vs List Methods</div>
+            <p class="note"><b>Functions:</b> <code>len(L)</code>, <code>max(L)</code>, <code>min(L)</code>, <code>sum(L)</code>, <code>sorted(L, reverse=False)</code> (returns a <b>new sorted list</b> without changing <code>L</code>!).</p>
+            <table>
+                <tr>
+                    <th width="26%">Method / Statement</th>
+                    <th width="42%">Exact Action &amp; Return Value</th>
+                    <th width="32%">PDF Example &amp; Output</th>
+                </tr>
+                <tr>
+                    <td><code>L.append(obj)</code></td>
+                    <td>Adds <b>one single item</b> to the end (even if <code>obj</code> is a list!). Returns <code>None</code>.</td>
+                    <td><code>l=[10,20]; l.append([30,40])</code><br>→ <code>[10, 20, [30, 40]]</code></td>
+                </tr>
+                <tr>
+                    <td><code>L.extend(iterable)</code></td>
+                    <td>Unpacks &amp; appends <b>each element</b> of iterable to end. Returns <code>None</code>.</td>
+                    <td><code>l=[10,20]; l.extend([30,40])</code><br>→ <code>[10, 20, 30, 40]</code></td>
+                </tr>
+                <tr>
+                    <td><code>L.insert(idx, obj)</code></td>
+                    <td>Inserts <code>obj</code> <b>before</b> index <code>idx</code>. Out-of-bounds negative inserts at start.</td>
+                    <td><code>l=[1,2,3]; l.insert(-10, 20)</code><br>→ <code>[20, 1, 2, 3]</code></td>
+                </tr>
+                <tr>
+                    <td><code>L.index(val, [s, e])</code></td>
+                    <td>Returns index of <b>first</b> match; raises <b><code>ValueError</code></b> if missing.</td>
+                    <td><code>[10,20,20].index(20)</code> → <code>1</code></td>
+                </tr>
+                <tr>
+                    <td><code>L.count(val)</code></td>
+                    <td>Returns count of occurrences of <code>val</code>.</td>
+                    <td><code>[1,2,2,3].count(2)</code> → <code>2</code></td>
+                </tr>
+                <tr>
+                    <td><code>L.reverse()</code></td>
+                    <td>Reverses the list <b>IN PLACE</b>. Returns <code>None</code>.</td>
+                    <td><code>l=[1,2,3]; l.reverse()</code> → <code>[3,2,1]</code></td>
+                </tr>
+                <tr>
+                    <td><code>L.sort(reverse=False)</code></td>
+                    <td>Sorts the list <b>IN PLACE</b>. Returns <code>None</code> (unlike <code>sorted()</code>!).</td>
+                    <td><code>l.sort(reverse=True)</code></td>
+                </tr>
+                <tr>
+                    <td><code>L.remove(val)</code></td>
+                    <td>Removes <b>first occurrence</b> of value. Raises <b><code>ValueError</code></b> if not found.</td>
+                    <td><code>l.remove(140)</code> → <b>ValueError</b></td>
+                </tr>
+                <tr>
+                    <td><code>L.pop([idx])</code></td>
+                    <td>Removes &amp; <b>returns</b> item at <code>idx</code> (default last). Raises <b><code>IndexError</code></b> if invalid/empty.</td>
+                    <td><code>l=[14,25]; l.pop()</code> → returns <code>25</code></td>
+                </tr>
+                <tr>
+                    <td><code>L.clear()</code> / <code>L.copy()</code></td>
+                    <td><code>clear()</code> empties list to <code>[]</code>; <code>copy()</code> returns shallow copy.</td>
+                    <td><code>l.clear()</code> → <code>[]</code></td>
+                </tr>
+                <tr>
+                    <td><code>del L[idx]</code> / <code>del L[s:e]</code></td>
+                    <td>Statement (not a method) that deletes item, slice, or whole list variable (<code>del L</code>).</td>
+                    <td><code>l=[1..10]; del l[1:8:2]</code><br>→ <code>[1, 3, 5, 7, 9, 10]</code></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="section-label"><span class="num">5</span> Nested Lists, 2D Lists &amp; Output Tracing</div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-title badge-purple">🧊 Nested &amp; 2D Lists (Regular vs Ragged)</div>
+                <ul>
+                    <li><b>Nested List:</b> A list containing one or more lists as elements.</li>
+                    <li><b>Regular 2D List:</b> Every inner row has the <b>same length</b>. Rows = <code>len(L)</code>, Columns = <code>len(L[0])</code>.</li>
+                    <li><b>Ragged List:</b> An irregular 2D list where rows have <b>different lengths</b>, e.g., <code>[[1,2,3], [4,5]]</code>.</li>
+                </ul>
+                <div class="code-visual">l = [11, [22,11], [11,44,[33,11]], 15]
+print(len(l))        <span class="result">4</span>
+print(l[2][2][0])    <span class="result">33</span></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title badge-blue">🧮 Creating &amp; Searching a 2D List</div>
+                <div class="code-visual"><span class="cmt"># Creating 3x3 2D list at runtime</span>
+row, l = [], []
+for i in range(0, 3):
+    for j in range(0, 3):
+        item = int(input("Enter val: "))
+        row.append(item)
+    l.append(row)
+    row = []   <span class="cmt"># reset row for next iteration!</span>
+
+<span class="cmt"># Nested traversal</span>
+for i in range(0, 3):
+    for j in range(0, 3):
+        print(l[i][j], end=" ")
+    print()</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title badge-pink">🎯 PDF Output Question Drills (Trace Step-by-Step!)</div>
+            <div class="grid-2" style="margin-bottom: 0;">
+                <div class="code-visual">l = ["These", 'are', 'a', ['few','words'], 'that', 'we', 'will', 'use']
+print(l[4:])     <span class="result">['that', 'we', 'will', 'use']</span>
+print(l[0::2])   <span class="result">['These', 'a', 'that', 'will']</span>
+
+l2 = ["These", ['are','a'], ['few','words'], 'that', 'we', 'will', 'use']
+print(len(l2))   <span class="result">7</span></div>
+
+                <div class="code-visual">l1 = [0, 1, [2]]
+l1[2][0] = 3
+print(l1)        <span class="result">[0, 1, [3]]</span>
+l1[2].append(4)
+print(l1)        <span class="result">[0, 1, [3, 4]]</span>
+l1[2] = 2
+print(l1)        <span class="result">[0, 1, 2]</span></div>
+            </div>
+        </div>
+
+        <!-- SECTION 6: GLOSSARY & CHECKLIST -->
+        <div class="section-label"><span class="num">6</span> Must-Know Glossary &amp; Exam Revision</div>
+
+        <div class="card">
+            <div class="card-title badge-pink">📌 Flashcard Glossary</div>
+            <div class="def-list">
+                <div class="def-item"><b>List</b>Mutable, ordered sequence enclosed in <code>[ ]</code> capable of storing heterogeneous items.</div>
+                <div class="def-item"><b>Aliasing (b = a)</b>Two variables referring to the exact same list object in memory (same <code>id()</code>).</div>
+                <div class="def-item"><b>append() vs extend()</b><code>append(x)</code> adds 1 element (even a list); <code>extend(x)</code> adds each item of iterable <code>x</code>.</div>
+                <div class="def-item"><b>sort() vs sorted()</b><code>L.sort()</code> mutates <code>L</code> in-place &amp; returns <code>None</code>; <code>sorted(L)</code> returns a new sorted list.</div>
+                <div class="def-item"><b>pop() vs remove()</b><code>pop(idx)</code> deletes by index &amp; returns value; <code>remove(val)</code> deletes first matching value &amp; returns <code>None</code>.</div>
+                <div class="def-item"><b>Regular vs Ragged 2D List</b>Regular has equal-length row sublists; Ragged has rows of unequal lengths.</div>
+            </div>
+        </div>
+
+        <div class="theorem-card">
+            <div class="card-title badge-purple" style="justify-content:center;">🧠 Quick Method Picker (From Classroom PDF!)</div>
+            <div class="tag-grid" style="text-align:left;">
+                <div class="tag-item purple"><b>Delete a given value:</b> <code>remove(val)</code><br><b>Delete 3rd element:</b> <code>pop(2)</code></div>
+                <div class="tag-item blue"><b>Add 1 item at end:</b> <code>append(x)</code><br><b>Add at start:</b> <code>insert(0, x)</code></div>
+                <div class="tag-item green"><b>Add all items of another list:</b> <code>extend(L2)</code><br><b>Delete slice:</b> <code>del L[start:stop]</code></div>
+                <div class="tag-item pink"><b>True copy without aliasing:</b> <code>L.copy()</code> or <code>list(L)</code></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title badge-blue">✅ Pre-Exam Concept Checklist</div>
+            <div class="tag-grid">
+                <ul>
+                    <li><code>list(input())</code> vs <code>eval(input())</code></li>
+                    <li>List slicing &amp; slice replacement (<code>L[0:3] = [6100]</code>)</li>
+                    <li>Alias (<code>b = a</code>) vs True Copy (<code>a.copy()</code> / <code>list(a)</code>)</li>
+                    <li>Comparison rules (<code>[1,2,8,9] &lt; [1,2]</code> → <code>False</code>)</li>
+                </ul>
+                <ul>
+                    <li><code>append()</code> vs <code>extend()</code> vs <code>insert()</code></li>
+                    <li><code>remove()</code> vs <code>pop()</code> vs <code>del</code> vs <code>clear()</code></li>
+                    <li><code>sort()</code> (in-place, returns <code>None</code>) vs <code>sorted()</code></li>
+                    <li>Nested indexing (<code>l[2][2][0]</code>) &amp; Regular vs Ragged 2D lists</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-note">Prepared from Classroom PDF: List Manipulation • Class XI CS (083)</div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+    <script>
+        const sb = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => sb.classList.toggle('visible', window.scrollY > 300));
+    </script>
+</body>
+
+</html>

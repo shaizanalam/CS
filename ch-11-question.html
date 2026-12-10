@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class XI CS - Dictionaries | Practice Question Bank</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap');
+
+        :root {
+            --lavender: #e6e0fa; --lavender-dark: #8b7fd6;
+            --blush: #fde2e9; --blush-dark: #e0729a;
+            --mint: #dcf5e8; --mint-dark: #3f9d72;
+            --babyblue: #dbeeff; --babyblue-dark: #4a90d9;
+            --cream: #faf9f6; --ink: #2d3748; --ink-soft: #5a6478;
+            --correct: #3f9d72; --correct-bg: #e4f9ee;
+            --wrong: #e0567a; --wrong-bg: #fdeaf0;
+        }
+
+        * { box-sizing: border-box; }
+        body { font-family: 'Quicksand', sans-serif; background: var(--cream); background-image: radial-gradient(circle at 1px 1px, rgba(139,127,214,0.04) 1px, transparent 0); background-size: 28px 28px; scroll-behavior: smooth; color: var(--ink); margin: 0; padding: 0 0 60px; line-height: 1.5; }
+        .wrap { max-width: 880px; margin: 0 auto; padding: 16px; }
+
+        .header-card { background: linear-gradient(120deg, var(--lavender) 0%, var(--blush) 50%, var(--babyblue) 100%); border-radius: 22px; padding: 26px 24px; text-align: center; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06); position: relative; overflow: hidden; }
+        .header-card::before { content: ''; position: absolute; top: -30px; right: -30px; width: 100px; height: 100px; background: rgba(255,255,255,0.2); border-radius: 50%; pointer-events: none; }
+        .header-card::after { content: ''; position: absolute; bottom: -20px; left: -20px; width: 70px; height: 70px; background: rgba(255,255,255,0.15); border-radius: 50%; pointer-events: none; }
+        .header-card h1 { margin: 0; font-size: 24px; font-weight: 800; }
+        .header-card p { margin: 6px 0 0; font-size: 13px; color: var(--ink-soft); font-weight: 600; }
+
+        .scorebar { position: sticky; top: 10px; z-index: 50; background: #fff; border-radius: 18px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08); margin-bottom: 18px; border: 1.5px solid var(--lavender); flex-wrap: wrap; gap: 8px; }
+        .scorebar .label { font-weight: 800; font-size: 13.5px; color: var(--lavender-dark); }
+        .scorebar .stat { font-size: 13px; font-weight: 700; }
+        .scorebar .stat.correct-txt { color: var(--correct); }
+        .scorebar .stat.wrong-txt { color: var(--wrong); }
+        .barouter { flex: 1; min-width: 140px; height: 10px; background: #f1eefc; border-radius: 10px; overflow: hidden; margin: 0 10px; }
+        .barinner { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint-dark), var(--babyblue-dark)); transition: width .4s ease; }
+        .reset-btn { background: var(--blush); color: var(--blush-dark); border: none; padding: 6px 14px; border-radius: 20px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 12px; cursor: pointer; }
+        .reset-btn:hover { background: var(--blush-dark); color: #fff; }
+
+        .section-title { font-size: 16px; font-weight: 800; margin: 26px 4px 10px; display: flex; align-items: center; gap: 10px; }
+        .section-title .chip { background: var(--lavender-dark); color: #fff; font-size: 11px; padding: 4px 11px; border-radius: 20px; }
+        .subsection-title { font-size: 13px; font-weight: 700; margin: 16px 2px 8px; color: var(--lavender-dark); }
+
+        .qcard { background: #fff; border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.05); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .qcard:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(139,127,214,0.08); }
+        .qtext { font-weight: 700; font-size: 13.5px; margin-bottom: 10px; }
+        .qnum { color: var(--babyblue-dark); margin-right: 4px; }
+
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .options.two-col-wide { grid-template-columns: 1fr; }
+        .opt-btn { text-align: left; background: #f9f8ff; border: 1.5px solid #ece8fb; border-radius: 12px; padding: 9px 12px; font-family: 'Quicksand', sans-serif; font-size: 12.5px; font-weight: 600; color: var(--ink); cursor: pointer; transition: all .15s ease; }
+        .opt-btn:hover:not(.locked) { border-color: var(--lavender-dark); background: #f1eefe; transform: translateY(-1px); }
+        .opt-btn.correct-pick { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .opt-btn.wrong-pick { background: var(--wrong-bg); border-color: var(--wrong); color: #9c2f4d; }
+        .opt-btn.reveal-correct { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .opt-btn.locked { cursor: default; }
+
+        .feedback { margin-top: 9px; font-size: 12px; font-weight: 700; border-radius: 10px; padding: 7px 11px; display: none; }
+        .feedback.show { display: block; }
+        .feedback.ok { background: var(--correct-bg); color: #1f6b46; }
+        .feedback.no { background: var(--wrong-bg); color: #9c2f4d; }
+
+        .tf-options { display: flex; gap: 10px; }
+        .tf-btn { flex: 1; text-align: center; background: #f9f8ff; border: 1.5px solid #ece8fb; border-radius: 20px; padding: 8px 10px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 12.5px; cursor: pointer; }
+        .tf-btn:hover:not(.locked) { border-color: var(--lavender-dark); }
+        .tf-btn.correct-pick { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .tf-btn.wrong-pick { background: var(--wrong-bg); border-color: var(--wrong); color: #9c2f4d; }
+        .tf-btn.reveal-correct { background: var(--correct-bg); border-color: var(--correct); color: #1f6b46; }
+        .tf-btn.locked { cursor: default; }
+
+        details.ref-card { background: #fff; border-radius: 16px; padding: 0; margin-bottom: 10px; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.05); overflow: hidden; transition: transform 0.15s ease; }
+        details.ref-card:hover { transform: translateY(-1px); }
+        details.ref-card summary { cursor: pointer; list-style: none; padding: 13px 16px; font-weight: 800; font-size: 13.5px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, #f9f8ff, #fff); }
+        details.ref-card summary::-webkit-details-marker { display: none; }
+        details.ref-card summary .arrow { transition: transform .2s ease; color: var(--lavender-dark); font-size: 14px; }
+        details.ref-card[open] summary .arrow { transform: rotate(90deg); }
+        .ref-body { padding: 4px 18px 16px; }
+        .ref-body ol { margin: 0; padding-left: 20px; font-size: 12.5px; }
+        .ref-body ol li { margin-bottom: 10px; }
+
+        details.sol-box { margin-top: 6px; background: #f5f3ff; border-radius: 10px; border: 1px solid #e6e0fa; padding: 6px 10px; }
+        details.sol-box summary { background: none !important; padding: 2px 0 !important; font-size: 11.5px !important; color: var(--lavender-dark); font-weight: 800; justify-content: flex-start !important; gap: 6px; }
+        .sol-ans { margin-top: 6px; font-size: 12px; color: var(--ink); line-height: 1.5; }
+
+        .priority-card { background: linear-gradient(120deg, #fff7e6, #fff2f8); border: 1.5px dashed #f0c469; border-radius: 16px; padding: 14px 16px; margin: 14px 0 22px; font-size: 12.5px; }
+        .priority-card ol { padding-left: 18px; margin: 6px 0 0; }
+        .priority-card li { margin-bottom: 5px; }
+        .footer-note { text-align: center; font-size: 11px; color: var(--ink-soft); margin-top: 26px; }
+
+        .nav-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .back-link { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink-soft); text-decoration: none; font-weight: 700; font-size: 13px; padding: 8px 16px; border-radius: 20px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04); border: 1px solid rgba(0, 0, 0, 0.06); transition: all 0.2s ease; }
+        .back-link:hover { color: var(--lavender-dark); transform: translateX(-2px); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); }
+        .code-visual { font-family: 'Courier New', Courier, monospace; background: #2d3748; color: #e2e8f0; padding: 8px 11px; border-radius: 8px; white-space: pre-wrap; margin: 6px 0; font-size: 12px; }
+
+        .scroll-top { position: fixed; bottom: 20px; right: 20px; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #8b7fd6, #4a90d9); color: #fff; border: none; font-size: 18px; cursor: pointer; box-shadow: 0 4px 14px rgba(139,127,214,0.3); opacity: 0; transform: translateY(10px); transition: all 0.3s ease; z-index: 100; display: flex; align-items: center; justify-content: center; font-family: 'Quicksand', sans-serif; font-weight: 800; }
+        .scroll-top.visible { opacity: 1; transform: translateY(0); }
+        .scroll-top:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(139,127,214,0.4); }
+
+        @media (max-width: 768px) {
+            body { padding: 0 0 70px; }
+            .wrap { padding: 12px 10px; }
+            .header-card { padding: 22px 16px; border-radius: 18px; }
+            .header-card h1 { font-size: 21px; }
+            .options { grid-template-columns: 1fr; gap: 9px; }
+            .opt-btn, .tf-btn { font-size: 14.5px; min-height: 46px; display: flex; align-items: center; justify-content: center; }
+            .opt-btn { justify-content: flex-start; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <div class="nav-row">
+            <a href="index.html" class="back-link">← Back to Revision Hub</a>
+            <a href="ch-11.html" class="back-link">📝 Review Notes</a>
+        </div>
+
+        <div class="header-card">
+            <h1>📖 Dictionaries</h1>
+            <p>Class XI Computer Science (083) • Interactive Exam Practice Question Bank</p>
+        </div>
+
+        <div class="scorebar">
+            <span class="label">🎯 Your Score</span>
+            <div class="barouter"><div class="barinner" id="barinner"></div></div>
+            <span class="stat correct-txt" id="correctStat">✅ 0</span>
+            <span class="stat wrong-txt" id="wrongStat">❌ 0</span>
+            <span class="stat" id="totalStat" style="color:var(--ink-soft);">/ 0 answered</span>
+            <button class="reset-btn" onclick="resetAll()">↺ Reset</button>
+        </div>
+
+        <div class="section-title"><span class="chip">Section A</span> Multiple Choice Questions</div>
+        <div id="mcq-container"></div>
+
+        <div class="section-title"><span class="chip">Section B</span> True / False</div>
+        <p style="font-size:12px;color:var(--ink-soft);margin:-4px 4px 10px;">Tap True or False — wrong statements auto-show the correction.</p>
+        <div id="tf-container"></div>
+
+        <div class="section-title"><span class="chip">Section C</span> Assertion &amp; Reason</div>
+        <p style="font-size:12px;color:var(--ink-soft);margin:-4px 4px 10px;">A: Both true, R explains A &nbsp;|&nbsp; B: Both true, R does not explain A &nbsp;|&nbsp; C: A true, R false &nbsp;|&nbsp; D: A false, R true</p>
+        <div id="ar-container"></div>
+
+        <div class="section-title"><span class="chip">Section D</span> Written Practice (2, 3, 4, and 5 Markers)</div>
+
+        <details class="ref-card">
+            <summary>📌 2 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol>
+                    <li>State any four key characteristics of a Python Dictionary.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">1) Stores <code>key:value</code> pairs as mappings (not a sequence); 2) Indexed by unique immutable keys; 3) Mutable container; 4) Keys must be unique &amp; immutable.</div></details>
+                    </li>
+                    <li>Why does <code>a = {[1, 2]: 101}</code> raise an error, whereas <code>a = {(1, 2): 101}</code> works?
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">Dictionary keys must be immutable/hashable. A list <code>[1, 2]</code> is mutable (raises <code>TypeError: unhashable type: 'list'</code>), while tuple <code>(1, 2)</code> is immutable.</div></details>
+                    </li>
+                    <li>Predict the output:<br><code>d = {}; d[1] = 1; d['1'] = 2; d[1.0] = 4<br>print(d)</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>{1: 4, '1': 2}</code>. Because <code>1 == 1.0</code> in Python, <code>d[1.0] = 4</code> updates the existing key <code>1</code>.</div></details>
+                    </li>
+                    <li>Differentiate between <code>D.get(k, msg)</code> and <code>D[k]</code> when key <code>k</code> is not in <code>D</code>.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>D[k]</code> raises a <code>KeyError</code>, whereas <code>D.get(k, msg)</code> returns <code>msg</code> (or <code>None</code> if <code>msg</code> is omitted) without crashing.</div></details>
+                    </li>
+                    <li>Differentiate between <code>update()</code> and <code>setdefault()</code> when a key already exists in the dictionary.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>update()</code> overwrites the existing key's value with the new value. <code>setdefault(k, val)</code> leaves the existing value unchanged and returns it.</div></details>
+                    </li>
+                    <li>Predict the output:<br><code>sc = {'Bihar': 'Patna', 'Rajasthan': 'Jaipur'}<br>print('Patna' in sc)<br>print('Patna' in sc.values())</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>False</code> then <code>True</code>, because <code>in</code> on a dictionary checks only keys unless <code>.values()</code> is used.</div></details>
+                    </li>
+                    <li>Write the output:<br><code>D1 = dict.fromkeys("aman", "aman")<br>print(D1)</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>{'a': 'aman', 'm': 'aman', 'n': 'aman'}</code>. Duplicate character <code>'a'</code> in <code>"aman"</code> maps to one unique key <code>'a'</code>.</div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="ref-card">
+            <summary>📝 3 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol start="8">
+                    <li>Explain the difference between <code>pop()</code>, <code>popitem()</code>, and <code>del</code> on a dictionary with examples.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>D.pop(k[, d])</code> removes key <code>k</code> and returns its value (returns <code>d</code> or raises <code>KeyError</code> if missing). <code>D.popitem()</code> removes and returns the last <code>(k, v)</code> pair as a tuple. <code>del D[k]</code> deletes the entry without returning a value.</div></details>
+                    </li>
+                    <li>Trace the exact output of:<br><code>md = {'a': 27, 'b': 43, 'c': 25, 'a': 30}<br>vala = ''<br>for i in md:<br>    if i &gt; vala:<br>        vala = i<br>        valb = md[i]<br>print(vala, valb)</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">Output: <code>c 25</code>. Duplicate <code>'a'</code> becomes <code>30</code>, and largest key alphabetically is <code>'c'</code> whose value is <code>25</code>.</div></details>
+                    </li>
+                    <li>Explain why <code>Product1 = {'PID':[111,222], 'Price':[1000]}; Product2 = Product1.copy(); Product1['PID'].append(444)</code> modifies <code>Product2</code> too, whereas changing <code>Stu1[1] = 'Raman'</code> in <code>{1:'Aman'}</code> does not modify <code>Stu2</code>.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><code>copy()</code> creates a shallow copy: top-level keys/references are copied, so replacing an immutable string creates a new object without affecting <code>Stu2</code>, whereas mutating the inner list <code>['PID']</code> modifies the shared list object seen by both <code>Product1</code> and <code>Product2</code>.</div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="ref-card">
+            <summary>🏆 4 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol start="11">
+                    <li>Write a Python program to store names and marks of 5 students in a dictionary <code>md</code>, then display: (a) names of students scoring &lt;= 98, (b) names whose first letter is a lowercase vowel, and (c) total sum of all marks.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><div class="code-visual">md = {}
+for i in range(5):
+    name = input("Name: ")
+    md[name] = int(input("Marks: "))
+total = 0
+for k in md:
+    total += md[k]
+    if md[k] &lt;= 98:
+        print("Marks &lt;= 98:", k)
+    if k[0] in 'aeiou':
+        print("Vowel start:", k, md[k])
+print("Total Marks:", total)</div></div></details>
+                    </li>
+                    <li>Trace the output of:<br><code>stu = {11:'Suryansh', 145:'anjani', 85:'sneha'}<br>print(sorted(stu, reverse=True))<br>print(sorted(stu.values(), reverse=True))<br>print(sorted(stu.items(), reverse=True))</code>
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans">1) <code>[145, 85, 11]</code><br>2) <code>['sneha', 'anjani', 'Suryansh']</code> (lowercase &gt; uppercase in ASCII!)<br>3) <code>[(145, 'anjani'), (85, 'sneha'), (11, 'Suryansh')]</code></div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="ref-card">
+            <summary>🏅 5 Marker Questions <span class="arrow">▶</span></summary>
+            <div class="ref-body">
+                <ol start="13">
+                    <li>Write a Python program that repeatedly asks the user to enter product names and prices (until they choose not to continue) and stores them in a dictionary <code>product</code>. Then allow the user to search for a product name (case-insensitively) and display its price or print <code>"Not Found"</code>.
+                        <details class="sol-box"><summary>💡 View Exam Answer</summary><div class="sol-ans"><div class="code-visual">product = {}
+ans = 'y'
+while ans.lower() == 'y':
+    pname = input("Enter Product Name: ")
+    pprice = float(input("Enter Price: "))
+    product[pname] = pprice
+    ans = input("Add more? (y/n): ")
+
+search = input("Enter product to search: ")
+for k in product:
+    if search.lower() == k.lower():
+        print("Price:", product[k])
+        break
+else:
+    print(search, "Not Found")</div></div></details>
+                    </li>
+                </ol>
+            </div>
+        </details>
+
+        <div class="priority-card">
+            <b style="font-size:13px;">🔥 Top Priority — Do These First</b>
+            <ol>
+                <li>Immutable key rule (<code>tuple</code> allowed, <code>list</code> raises <code>TypeError: unhashable type</code>).</li>
+                <li><code>in</code> operator checks <b>keys only</b> (use <code>.values()</code> for values).</li>
+                <li><code>D.get(k, d)</code> vs <code>D[k]</code> and <code>update()</code> vs <code>setdefault()</code>.</li>
+                <li><code>pop(k, d)</code> vs <code>popitem()</code> (returns <code>(k, v)</code> tuple).</li>
+                <li>Shallow copy (<code>copy()</code>) sharing nested mutable lists!</li>
+            </ol>
+        </div>
+
+        <div class="footer-note">Prepared from Classroom PDF: Dictionary • Master keys, views, and shallow copy rules! ✨</div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Scroll to top">↑</button>
+
+    <script>
+        const mcqData = [
+            {
+                sec: "A. Fundamentals, Keys & Creation", items: [
+                    { q: "Which of the following is NOT valid as a dictionary key in Python?", o: ["Integer 1", "String 'name'", "Tuple (1, 2)", "List [1, 2]"], a: 3, exp: "Keys must be immutable; lists are mutable and raise TypeError: unhashable type: 'list'." },
+                    { q: "What is the output of `d = {}; d[1] = 1; d['1'] = 2; d[1.0] = 4; print(d)`?", o: ["{1: 1, '1': 2, 1.0: 4}", "{1: 4, '1': 2}", "TypeError", "{1: 1, '1': 4}"], a: 1, exp: "Because 1 == 1.0 in Python, d[1.0] = 4 overwrites the value for key 1." },
+                    { q: "What does `dict.fromkeys('aman', 'aman')` create?", o: ["{'aman': 'aman'}", "{'a':'aman', 'm':'aman', 'n':'aman'}", "{'a':None, 'm':None, 'n':None}", "TypeError"], a: 1, exp: "fromkeys iterates over 'aman' (unique chars 'a','m','n') and assigns 'aman' to each." },
+                    { q: "What error occurs when you access a missing key using `d1['missing']`?", o: ["IndexError", "ValueError", "KeyError", "NameError"], a: 2, exp: "Accessing a non-existent key via square brackets raises KeyError; get() avoids this." },
+                    { q: "What does `emp = dict(zip(('name','age'), ('john', 25)))` return?", o: ["{('name','age'): ('john',25)}", "{'name': 'john', 'age': 25}", "[('name','john'), ('age',25)]", "TypeError"], a: 1, exp: "zip pairs corresponding elements into key-value pairs for dict()." }
+                ]
+            },
+            {
+                sec: "B. Access, Membership & Methods", items: [
+                    { q: "For `sc = {'Bihar': 'Patna', 'Rajasthan': 'Jaipur'}`, what is `'Patna' in sc`?", o: ["True", "False", "KeyError", "None"], a: 1, exp: "The `in` operator checks dictionary keys only; 'Patna' is a value, not a key." },
+                    { q: "What does `md = {'aman': 100}; print(md.get('xyz'))` output?", o: ["KeyError", "-1", "None", "False"], a: 2, exp: "get() returns None by default when the key is missing and no fallback is given." },
+                    { q: "If `D = {1: 100, 3: 550}`, what does `D.setdefault(3, 1000)` return?", o: ["1000", "550", "None", "KeyError"], a: 1, exp: "setdefault inserts only if the key is missing; if present, it returns 550 without modifying D." },
+                    { q: "What type does `D.popitem()` return?", o: ["Only the key", "Only the value", "A 2-tuple (key, value)", "A list [key, value]"], a: 2, exp: "popitem() removes and returns the last (key, value) pair as a 2-tuple." },
+                    { q: "What does `sorted({11: 'Suryansh', 145: 'anjani', 85: 'sneha'})` return?", o: ["['Suryansh', 'anjani', 'sneha']", "[11, 85, 145]", "{11:'Suryansh', 85:'sneha', 145:'anjani'}", "[(11,'Suryansh'), ...]"], a: 1, exp: "sorted(D) sorts and returns a list of the dictionary's keys." }
+                ]
+            },
+            {
+                sec: "C. Shallow Copy & Output Tracing", items: [
+                    { q: "If `P1 = {'PID': [111, 222]}; P2 = P1.copy(); P1['PID'].append(444)`, what is `P2['PID']`?", o: ["[111, 222]", "[111, 222, 444]", "KeyError", "None"], a: 1, exp: "copy() makes a shallow copy, so nested mutable lists are still shared between P1 and P2." },
+                    { q: "What does `md = {'a':27, 'b':43, 'c':25, 'a':30}; print(md['a'])` print?", o: ["27", "30", "57", "KeyError"], a: 1, exp: "Duplicate keys overwrite earlier ones; the last assignment ('a': 30) wins." },
+                    { q: "For `d2 = {'Green': 20, 'Blue': 20, 'Red': 35}`, what does `max(d2)` return?", o: ["35", "'Red'", "'Green'", "TypeError"], a: 2, exp: "max(d2) compares the string keys alphabetically: 'Red' > 'Green' > 'Blue' → wait: 'R' > 'G' > 'B'! Actually 'Red' is max!" },
+                    { q: "What happens on `del md; print(md)` after creating `md = {'a': 1}`?", o: ["Prints {}", "Prints None", "KeyError", "NameError"], a: 3, exp: "del md deletes the dictionary variable entirely, so print(md) raises NameError." }
+                ]
+            }
+        ];
+        // Correct Q13 answer index to 'Red' (index 1)!
+        mcqData[2].items[2].a = 1;
+        mcqData[2].items[2].exp = "max(d2) compares the dictionary keys alphabetically: 'Red' > 'Green' > 'Blue', so it returns 'Red'.";
+
+        const tfData = [
+            { s: "Dictionary keys in Python can be of mutable types like lists.", a: false, fix: "Keys must be immutable (`int`, `str`, `tuple` of immutables); lists raise `TypeError`." },
+            { s: "Using `D[key]` on a missing key raises `KeyError`, while `D.get(key)` returns `None`.", a: true },
+            { s: "The `in` operator on a dictionary checks both keys and values automatically.", a: false, fix: "`in` checks ONLY keys; use `val in D.values()` to check values." },
+            { s: "`D.setdefault(k, v)` overwrites the value if `k` already exists in `D`.", a: false, fix: "`update()` overwrites existing keys; `setdefault()` leaves existing keys untouched." },
+            { s: "`D.popitem()` removes and returns a `(key, value)` pair as a 2-tuple.", a: true },
+            { s: "`sorted(D)` returns a new sorted dictionary.", a: false, fix: "`sorted(D)` returns a sorted `list` of keys." },
+            { s: "A shallow copy made with `D.copy()` shares nested mutable objects (like lists) with the original dictionary.", a: true },
+            { s: "Dictionaries in Python can have duplicate values mapped to different keys.", a: true },
+            { s: "The `json.dumps(D, indent=3)` function can be used to pretty-print a dictionary.", a: true },
+            { s: "`D.pop('missing', -1)` raises a `KeyError`.", a: false, fix: "When a fallback value `-1` is passed to `pop()`, it returns `-1` instead of raising `KeyError`." }
+        ];
+
+        const arData = [
+            { a: "Creating `a = {[1, 2]: 101}` raises a `TypeError`.", r: "Dictionary keys must be of an immutable (hashable) type, and lists are mutable.", ans: "A", exp: "Both are true and R explains why unhashable TypeError occurs." },
+            { a: "In `sc = {'Bihar': 'Patna'}`, `'Patna' in sc` evaluates to `True`.", r: "Membership operators (`in` / `not in`) on a dictionary check keys only.", ans: "D", exp: "Assertion is false because `'Patna'` is a value, not a key. Reason is true." },
+            { a: "Calling `D.setdefault(3, 1000)` on `D = {3: 550}` changes `D[3]` to `1000`.", r: "`setdefault()` inserts a key-value pair only when the key is not already present in the dictionary.", ans: "D", exp: "Assertion is false (`D[3]` stays `550`). Reason is true." },
+            { a: "Mutating `P1['PID'].append(444)` after `P2 = P1.copy()` also updates `P2['PID']`.", r: "`copy()` creates a shallow copy where inner mutable objects remain shared by reference.", ans: "A", exp: "Both are true and R explains shallow copy behavior." },
+            { a: "Using `md.get('missing', 'Not Found')` prevents a `KeyError` crash.", r: "`get(k, d)` returns the fallback `d` if key `k` is not present in the dictionary.", ans: "A", exp: "Both are true and R explains how `get()` works." },
+            { a: "Executing `d = {}; d[1] = 1; d[1.0] = 4` creates two separate keys `1` and `1.0`.", r: "In Python, `1 == 1.0` evaluates to `True`, so both refer to the same dictionary key.", ans: "D", exp: "Assertion is false (only key `1` exists with value `4`). Reason is true." }
+        ];
+
+        let correctCount = 0, wrongCount = 0;
+        function updateScore() {
+            const total = correctCount + wrongCount;
+            document.getElementById('correctStat').textContent = '✅ ' + correctCount;
+            document.getElementById('wrongStat').textContent = '❌ ' + wrongCount;
+            document.getElementById('totalStat').textContent = '/ ' + total + ' answered';
+            const totalQ = mcqData.reduce((n, s) => n + s.items.length, 0) + tfData.length + arData.length;
+            document.getElementById('barinner').style.width = (totalQ ? (total / totalQ * 100) : 0) + '%';
+        }
+
+        const mcqContainer = document.getElementById('mcq-container');
+        let mcqIndex = 0;
+        mcqData.forEach(section => {
+            const h = document.createElement('div'); h.className = 'subsection-title'; h.textContent = section.sec; mcqContainer.appendChild(h);
+            section.items.forEach(item => {
+                mcqIndex++;
+                const card = document.createElement('div'); card.className = 'qcard';
+                const qt = document.createElement('div'); qt.className = 'qtext'; qt.innerHTML = '<span class="qnum">Q' + mcqIndex + '.</span>' + item.q; card.appendChild(qt);
+                const opts = document.createElement('div'); opts.className = 'options';
+                const fb = document.createElement('div'); fb.className = 'feedback';
+                item.o.forEach((optText, idx) => {
+                    const btn = document.createElement('button'); btn.className = 'opt-btn'; btn.textContent = String.fromCharCode(65 + idx) + '. ' + optText;
+                    btn.onclick = () => {
+                        if (btn.classList.contains('locked')) return;
+                        const allBtns = opts.querySelectorAll('.opt-btn'); allBtns.forEach(b => b.classList.add('locked'));
+                        if (idx === item.a) { btn.classList.add('correct-pick'); fb.className = 'feedback show ok'; fb.textContent = '🎉 Correct! ' + item.exp; correctCount++; }
+                        else { btn.classList.add('wrong-pick'); allBtns[item.a].classList.add('reveal-correct'); fb.className = 'feedback show no'; fb.textContent = '❌ Correct answer: ' + item.o[item.a] + '. ' + item.exp; wrongCount++; }
+                        updateScore();
+                    };
+                    opts.appendChild(btn);
+                });
+                card.appendChild(opts); card.appendChild(fb); mcqContainer.appendChild(card);
+            });
+        });
+
+        const tfContainer = document.getElementById('tf-container');
+        tfData.forEach((item, i) => {
+            const card = document.createElement('div'); card.className = 'qcard';
+            const qt = document.createElement('div'); qt.className = 'qtext'; qt.innerHTML = '<span class="qnum">' + (i + 1) + '.</span>' + item.s; card.appendChild(qt);
+            const opts = document.createElement('div'); opts.className = 'tf-options';
+            const fb = document.createElement('div'); fb.className = 'feedback';
+            [true, false].forEach(boolVal => {
+                const btn = document.createElement('button'); btn.className = 'tf-btn'; btn.textContent = boolVal ? 'True' : 'False';
+                btn.onclick = () => {
+                    if (btn.classList.contains('locked')) return;
+                    const allBtns = opts.querySelectorAll('.tf-btn'); allBtns.forEach(b => b.classList.add('locked'));
+                    if (boolVal === item.a) { btn.classList.add('correct-pick'); fb.className = 'feedback show ok'; fb.textContent = '✅ Correct!' + (item.fix ? ' ' + item.fix : ''); correctCount++; }
+                    else { btn.classList.add('wrong-pick'); allBtns[item.a ? 0 : 1].classList.add('reveal-correct'); fb.className = 'feedback show no'; fb.textContent = item.fix ? '❌ False. ' + item.fix : '❌ Actually True.'; wrongCount++; }
+                    updateScore();
+                };
+                opts.appendChild(btn);
+            });
+            card.appendChild(opts); card.appendChild(fb); tfContainer.appendChild(card);
+        });
+
+        const arContainer = document.getElementById('ar-container');
+        arData.forEach((item, i) => {
+            const card = document.createElement('div'); card.className = 'qcard';
+            const qt = document.createElement('div'); qt.className = 'qtext'; qt.innerHTML = `<span class="qnum">${i + 1}.</span> <b>Assertion (A):</b> ${item.a}<br><br><b>Reason (R):</b> ${item.r}`; card.appendChild(qt);
+            const opts = document.createElement('div'); opts.className = 'options two-col-wide';
+            const fb = document.createElement('div'); fb.className = 'feedback';
+            ["A", "B", "C", "D"].forEach(choice => {
+                const btn = document.createElement('button'); btn.className = 'opt-btn'; btn.textContent = choice;
+                btn.onclick = () => {
+                    if (btn.classList.contains('locked')) return;
+                    const allBtns = opts.querySelectorAll('.opt-btn'); allBtns.forEach(b => b.classList.add('locked'));
+                    if (choice === item.ans) { btn.classList.add('correct-pick'); fb.className = 'feedback show ok'; fb.textContent = '✅ Correct! ' + item.exp; correctCount++; }
+                    else { btn.classList.add('wrong-pick'); allBtns[["A","B","C","D"].indexOf(item.ans)].classList.add('reveal-correct'); fb.className = 'feedback show no'; fb.textContent = `❌ Incorrect. Correct is ${item.ans}. ${item.exp}`; wrongCount++; }
+                    updateScore();
+                };
+                opts.appendChild(btn);
+            });
+            card.appendChild(opts); card.appendChild(fb); arContainer.appendChild(card);
+        });
+
+        window.resetAll = function () {
+            if (!confirm('Reset all your progress?')) return;
+            correctCount = 0; wrongCount = 0; updateScore();
+            document.querySelectorAll('.opt-btn, .tf-btn').forEach(b => b.classList.remove('locked', 'correct-pick', 'wrong-pick', 'reveal-correct'));
+            document.querySelectorAll('.feedback').forEach(f => { f.className = 'feedback'; f.textContent = ''; });
+            document.querySelectorAll('details').forEach(d => d.removeAttribute('open'));
+        };
+
+        const sb = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => sb.classList.toggle('visible', window.scrollY > 300));
+        updateScore();
+    </script>
+</body>
+
+</html>
